@@ -3,7 +3,7 @@ package format
 import (
 	"strings"
 
-	"github.com/xmhrnx/giode/i18n"
+	"github.com/xmhrnx/giode/v2/ui/i18n"
 )
 
 // text returns the translation of key, or en when no translation is

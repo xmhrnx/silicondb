@@ -1,0 +1,120 @@
+// Package settings holds appearance, language, database and about
+// options.
+package settings
+
+import (
+	"github.com/xmhrnx/giode/v2"
+	textfield "github.com/xmhrnx/giode/v2/ui/components/input"
+	"github.com/xmhrnx/giode/v2/ui/components/scroll"
+
+	"github.com/mehran9675/silicondb/internal/config"
+	"github.com/mehran9675/silicondb/internal/format"
+	"github.com/mehran9675/silicondb/internal/store"
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/mehran9675/silicondb/internal/ui/components/navigation"
+	"github.com/mehran9675/silicondb/internal/ui/components/specs"
+	"github.com/mehran9675/silicondb/internal/ui/env"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// Screen is the Settings tab.
+type Screen struct {
+	env      *env.Env
+	scroll   *scroll.Scroll
+	dark     *darkSwitch
+	language *languagePicker
+	source   *textfield.Input
+	refresh  *giode.ButtonElement
+	redo     *giode.ButtonElement
+	save     *giode.ButtonElement
+	reset    *giode.ButtonElement
+	licenses *giode.PressableElement
+}
+
+// New returns the Settings screen.
+func New(e *env.Env) *Screen {
+	s := &Screen{env: e}
+	s.scroll = <scroll content={s.content} />
+	s.dark = newDarkSwitch(e.Store)
+	s.language = newLanguagePicker(e.Store)
+	s.source = <Input.Text placeholder="https://…/data/" style={{
+		           FontFamily: theme.Family, FontSize: 13.5, Color: theme.Text, Background: theme.Raised(),
+		           BorderColor: theme.Border, BorderRadius: 12,
+	           }} keyboard={giode.KeyboardURL} />
+	s.source.SetText(e.Store.DataURL())
+	s.refresh = <button style={{BorderRadius: 12}} icon={<theme.Icon name="refresh" size={16} color="" />} onClick={e.Store.Refresh} label="" />
+	s.redo = <button style={{BorderRadius: 12, Background: theme.Primary, Color: theme.Primary}} variant={giode.VariantOutlined} onClick={e.Store.ClearCache} label="" />
+	s.save = <button style={{BorderRadius: 12}} onClick={func() {
+		         e.Store.SetDataURL(s.source.Text())
+		         e.Toasts.Show(giode.ToastInfo, tr.T("settings.source.switching"))
+	         }} label="" />
+	s.reset = <button style={{BorderRadius: 12, Background: theme.Primary, Color: theme.Primary}} variant={giode.VariantGhost} onClick={func() {
+		          s.source.SetText(config.DataURL)
+		          e.Store.SetDataURL("")
+	          }} label="" />
+	s.licenses = <pressable content={nil} />
+	return s
+}
+
+// View lays the screen out.
+func (s *Screen) View() giode.Element { return s.scroll }
+
+func (s *Screen) content() giode.Element {
+	cat := s.env.Store.Catalog.Get()
+	st := s.env.Store.Status.Get()
+	syncing := st.Phase == store.Syncing
+	s.refresh.Label(tr.T("settings.check")).Loading(syncing)
+	s.redo.Label(tr.T("settings.redownload")).Disabled(syncing)
+	s.save.Label(tr.T("settings.source.use"))
+	s.reset.Label(tr.T("settings.source.default"))
+
+	return <components.Column gap={16}>
+		       <navigation.AppBar leading={nil} title={tr.T("settings.title")} subtitle="" />
+		       <components.Card st={giode.Styles{Padding: giode.SymmetricInset(16, 8)}}>
+			       {settingRow("moon", s.dark.View())}
+			       <divider style={{Color: theme.Border}} />
+			       {settingRow("globe", <stack style={{Width: "fill", Gap: 6, Padding: "8 0"}}>
+				                            <text style={theme.Body()}>{tr.T("settings.language")}</text>
+				                            <s.language.View />
+			                            </stack>)}
+		       </components.Card>
+		       <specs.SpecSection title={tr.T("settings.database")} lines={[]specs.SpecLine{
+			       {Label: tr.T("settings.chips"), Value: format.Number(float64(len(cat.Chips)), 0)},
+			       {Label: tr.T("settings.makers"), Value: format.Number(float64(len(cat.Manufacturers)), 0)},
+			       {Label: tr.T("settings.data_updated"), Value: format.Date(cat.Updated)},
+			       {Label: tr.T("settings.last_checked"), Value: ago(st.LastSynced)},
+			       {Label: tr.T("settings.status"), Value: status(st)},
+		       }} />
+		       <row style={{Gap: 10}}>
+			       {s.refresh}
+			       {s.redo}
+		       </row>
+		       <components.Card st={giode.Styles{Gap: 12}}>
+			       <text style={theme.Overline().With(giode.Styles{Color: theme.Primary})}>{tr.T("settings.source")}</text>
+			       <text style={theme.Caption().With(giode.Styles{FontSize: 13, LineHeight: 19})}>{tr.T("settings.source.help")}</text>
+			       {s.source}
+			       <row style={{Gap: 10}}>
+				       {s.save}
+				       {s.reset}
+			       </row>
+		       </components.Card>
+		       <specs.SpecSection title={tr.T("settings.about")} lines={[]specs.SpecLine{
+			       {Label: tr.T("settings.version"), Value: version()},
+			       {Label: tr.T("settings.typeface"), Value: "Inter (SIL OFL)"},
+			       {Label: tr.T("settings.built_with"), Value: "giode"},
+		       }} />
+		       {s.licensesRow()}
+	       </components.Column>
+}
+
+// version is the release the app was built as, set by the giode CLI.
+func version() string {
+	if giode.AppVersion == "" {
+		return config.Version
+	}
+	if giode.AppBuild != "" {
+		return giode.AppVersion + " (" + giode.AppBuild + ")"
+	}
+	return giode.AppVersion
+}

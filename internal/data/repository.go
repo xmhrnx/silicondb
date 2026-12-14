@@ -6,8 +6,10 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"strconv"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/mehran9675/silicondb/internal/model"
@@ -37,41 +39,52 @@ type SyncResult struct {
 // Repository loads the database from the offline cache and brings it up
 // to date from the remote source, downloading only changed files.
 type Repository struct {
+	mu     sync.Mutex // serialize cache reads, sync commits and clears
 	cache  *Cache
-	client *Client
+	client atomic.Pointer[Client]
 }
 
 // NewRepository returns a repository caching in dir and downloading from
 // base.
 func NewRepository(dir, base string) *Repository {
-	return &Repository{cache: OpenCache(dir), client: NewClient(base)}
+	r := &Repository{cache: OpenCache(dir)}
+	r.SetSource(base)
+	return r
 }
 
 // SetSource changes where the database is downloaded from.
-func (r *Repository) SetSource(base string) { r.client = NewClient(base) }
+func (r *Repository) SetSource(base string) { r.client.Store(NewClient(base)) }
 
 // LoadCached assembles the catalog from the offline copy.
 func (r *Repository) LoadCached() (*model.Catalog, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
 	b, err := r.cache.Read(IndexPath)
-	if err != nil {
+	if errors.Is(err, fs.ErrNotExist) {
 		return nil, ErrNoCache
+	}
+	if err != nil {
+		return nil, fmt.Errorf("read offline index: %w", err)
 	}
 	var ix model.Index
 	if err := json.Unmarshal(b, &ix); err != nil {
 		return nil, fmt.Errorf("offline index: %w", err)
 	}
-	return r.assemble(&ix)
+	return assemble(&ix, r.cache.Read, true)
 }
 
 // Sync downloads the remote index and every file whose revision differs
 // from the offline copy, then returns the updated catalog. progress, if
 // not nil, is called from the downloading goroutines.
 func (r *Repository) Sync(ctx context.Context, progress func(done, total int)) (*model.Catalog, SyncResult, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	client := r.client.Load() // keep a single source for the entire sync
 	var res SyncResult
 	// The index changes on every database update, so bypass caches.
-	raw, err := r.client.Fetch(ctx, IndexPath, strconv.FormatInt(time.Now().Unix()/60, 10))
+	raw, err := client.Fetch(ctx, IndexPath, strconv.FormatInt(time.Now().Unix()/60, 10))
 	if err != nil {
-		return nil, res, err
+		return nil, res, fmt.Errorf("download index: %w", err)
 	}
 	res.Bytes += len(raw)
 	var ix model.Index
@@ -82,101 +95,50 @@ func (r *Repository) Sync(ctx context.Context, progress func(done, total int)) (
 		return nil, res, fmt.Errorf("the database needs a newer version of the app (format %d)", ix.Format)
 	}
 
+	// Verify the bytes, not just revs.json. A previous download may have
+	// been deleted or corrupted while its recorded revision stayed intact.
 	files := ix.Files()
+	copies := make(map[string][]byte, len(files))
 	var stale []string
 	for path, rev := range files {
-		if r.cache.Rev(path) != rev {
+		if !validPath(path) || path == IndexPath || rev == "" {
+			return nil, res, fmt.Errorf("invalid index entry for %q", path)
+		}
+		if b, err := r.cache.Read(path); err == nil && Rev(b) == rev {
+			copies[path] = b
+		} else {
 			stale = append(stale, path)
 		}
 	}
 
-	var (
-		mu       sync.Mutex
-		firstErr error
-		done     int
-		wg       sync.WaitGroup
-		slots    = make(chan struct{}, parallelDownloads)
-	)
-	if progress != nil {
-		progress(0, len(stale))
-	}
-	for _, path := range stale {
-		wg.Add(1)
-		go func(path string) {
-			defer wg.Done()
-			slots <- struct{}{}
-			defer func() { <-slots }()
-			b, err := r.client.Fetch(ctx, path, files[path])
-			if err == nil {
-				err = r.cache.Write(path, b)
-			}
-			mu.Lock()
-			defer mu.Unlock()
-			if err != nil {
-				if firstErr == nil {
-					firstErr = err
-				}
-				return
-			}
-			done++
-			res.Files++
-			res.Bytes += len(b)
-			if progress != nil {
-				progress(done, len(stale))
-			}
-		}(path)
-	}
-	wg.Wait()
-	if firstErr != nil {
-		return nil, res, firstErr
-	}
-	// The index is written last, so an interrupted sync leaves the
-	// previous, consistent offline copy in place.
-	if err := r.cache.Write(IndexPath, raw); err != nil {
+	if err := client.download(ctx, stale, files, copies, &res, progress); err != nil {
 		return nil, res, err
 	}
-	r.cache.Retain(files)
-	cat, err := r.assemble(&ix)
-	return cat, res, err
+	// Validate the whole update before replacing any offline files.
+	cat, err := assemble(&ix, func(path string) ([]byte, error) { return copies[path], nil }, false)
+	if err != nil {
+		return nil, res, err
+	}
+	if err := ctx.Err(); err != nil {
+		return nil, res, err
+	}
+	for _, path := range stale {
+		if err := r.cache.Write(path, copies[path]); err != nil {
+			return nil, res, fmt.Errorf("cache %s: %w", path, err)
+		}
+	}
+	if err := r.cache.Write(IndexPath, raw); err != nil {
+		return nil, res, fmt.Errorf("cache index: %w", err)
+	}
+	if err := r.cache.Retain(files); err != nil {
+		return nil, res, fmt.Errorf("prune cache: %w", err)
+	}
+	return cat, res, nil
 }
 
 // ClearCache deletes the offline copy.
-func (r *Repository) ClearCache() error { return r.cache.Clear() }
-
-// assemble builds the catalog for ix from cached files. A shard that is
-// missing or unreadable is skipped rather than failing the whole catalog.
-func (r *Repository) assemble(ix *model.Index) (*model.Catalog, error) {
-	b, err := r.cache.Read(ix.Schema.Path)
-	if err != nil {
-		return nil, fmt.Errorf("schema: %w", err)
-	}
-	schema := new(model.Schema)
-	if err := json.Unmarshal(b, schema); err != nil {
-		return nil, fmt.Errorf("schema: %w", err)
-	}
-	makers := make([]*model.Manufacturer, 0, len(ix.Manufacturers))
-	var shards []*model.Shard
-	for i := range ix.Manufacturers {
-		e := &ix.Manufacturers[i]
-		m := e.Manufacturer
-		makers = append(makers, &m)
-		for _, ref := range e.Shards {
-			b, err := r.cache.Read(ref.Path)
-			if err != nil {
-				continue
-			}
-			s := new(model.Shard)
-			if json.Unmarshal(b, s) != nil {
-				continue
-			}
-			if s.Manufacturer == "" {
-				s.Manufacturer = m.ID
-			}
-			if s.Category == "" {
-				s.Category = ref.Category
-			}
-			shards = append(shards, s)
-		}
-	}
-	return model.NewCatalog(schema, ix.Updated, makers, shards), nil
+func (r *Repository) ClearCache() error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return r.cache.Clear()
 }

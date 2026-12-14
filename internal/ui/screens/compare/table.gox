@@ -1,0 +1,95 @@
+package compare
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/format"
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+const (
+	labelWidth = 128
+	cellWidth  = 156
+)
+
+// lowerIsBetter lists numeric specs where the smallest value wins.
+var lowerIsBetter = map[string]bool{
+	"process_nm": true, "tdp_w": true, "launch_price_usd": true, "die_size_mm2": true, "voltage_v": true,
+}
+
+// neutral lists numeric specs where neither direction is better.
+var neutral = map[string]bool{"address_width_bits": true}
+
+// tableView is the comparison grid: a header of chips, then one row per
+// spec any of them has.
+func (s *Screen) tableView() giode.Element {
+	cat := s.env.Store.Catalog.Get()
+	chips := s.chips()
+	rows := []giode.Element{s.headerRow(cat, chips)}
+	rows = append(rows, s.textRow(tr.T("compare.category"), chips, func(c *model.Chip) string { return tr.CategoryName(cat.Schema.Category(c.Category)) }))
+	rows = append(rows, s.textRow(tr.T("compare.manufacturer"), chips, func(c *model.Chip) string { return cat.MakerName(c.Manufacturer) }))
+	rows = append(rows, s.textRow(tr.T("compare.released"), chips, func(c *model.Chip) string { return format.Date(c.Released) }))
+	for gi := range cat.Schema.Groups {
+		g := &cat.Schema.Groups[gi]
+		var groupRows []giode.Element
+		for i := range g.Fields {
+			f := &g.Fields[i]
+			if r := s.specRow(f, chips); r != nil {
+				groupRows = append(groupRows, r)
+			}
+		}
+		if len(groupRows) > 0 {
+			rows = append(rows, <box style={{Padding: giode.Inset{Top: 18, Bottom: 6}}}>
+				                    <text style={theme.Overline().With(giode.Styles{Color: theme.Primary})}>{tr.Group(g)}</text>
+			                    </box>)
+			rows = append(rows, groupRows...)
+		}
+	}
+	return <stack>
+		       {...rows}
+	       </stack>
+}
+
+func (s *Screen) textRow(label string, chips []*model.Chip, value func(*model.Chip) string) giode.Element {
+	vals := make([]string, len(chips))
+	for i, c := range chips {
+		vals[i] = value(c)
+	}
+	return comparisonRow(label, vals, -1)
+}
+
+// specRow returns the row for field, or nil if no chip has it. The best
+// numeric value is highlighted.
+func (s *Screen) specRow(f *model.Field, chips []*model.Chip) giode.Element {
+	vals := make([]string, len(chips))
+	found, best, bestVal := false, -1, 0.0
+	numbers := 0
+	for i, c := range chips {
+		v, ok := c.Specs[f.Key]
+		if !ok {
+			vals[i] = "—"
+			continue
+		}
+		found = true
+		vals[i] = tr.Value(f, f.Key, v)
+		if n, ok := v.(float64); ok && !neutral[f.Key] {
+			numbers++
+			better := n > bestVal
+			if lowerIsBetter[f.Key] {
+				better = n < bestVal
+			}
+			if best < 0 || better {
+				best, bestVal = i, n
+			}
+		}
+	}
+	if !found {
+		return nil
+	}
+	if numbers < 2 {
+		best = -1
+	}
+	return comparisonRow(tr.Label(f, f.Key), vals, best)
+}

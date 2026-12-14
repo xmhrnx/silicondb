@@ -1,0 +1,62 @@
+// Package category lists the companies making one kind of chip, the first
+// step of browsing Category → Company → Segment → Generation.
+package category
+
+import (
+	"github.com/xmhrnx/giode/v2"
+	"github.com/xmhrnx/giode/v2/ui/components/scroll"
+	"github.com/xmhrnx/giode/v2/ui/i18n"
+
+	"github.com/mehran9675/silicondb/internal/store"
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/mehran9675/silicondb/internal/ui/components/controls"
+	"github.com/mehran9675/silicondb/internal/ui/components/navigation"
+	"github.com/mehran9675/silicondb/internal/ui/env"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// Screen is a category's page.
+type Screen struct {
+	env    *env.Env
+	id     string
+	back   *controls.RoundButton
+	scroll *scroll.Scroll
+}
+
+// New returns the page of the category with id.
+func New(e *env.Env, id string) *Screen {
+	s := &Screen{env: e, id: id}
+	s.back = <controls.NewRoundButton icon="chevron-left" label={tr.T("common.back")} onClick={e.Routes.Back} />
+	s.scroll = <scroll content={s.memo} style={{ScrollBar: giode.ScrollBar{HiddenMaxWidth: 600}}} />
+	return s
+}
+
+// View lays the screen out.
+func (s *Screen) View() giode.Element { return s.scroll }
+
+// memo replays the screen's last drawing until something it shows
+// changes: the catalog or sync status (States, tracked by Memo), the
+// language, or the deps passed here.
+func (s *Screen) memo() giode.Element {
+	return giode.Memo(s, s.content, i18n.Version())
+}
+
+func (s *Screen) content() giode.Element {
+	cat := s.env.Store.Catalog.Get()
+	c := cat.Schema.Category(s.id)
+	makers := cat.MakersIn(s.id)
+	total := cat.CountByCategory()[s.id]
+	children := []giode.Element{
+		<navigation.AppBar leading={s.back} title={tr.CategoryName(c)} subtitle={tr.CategoryTitle(c) + " · " + tr.Count("count.chips", total) + " · " + tr.Count("count.companies", len(makers))}>
+			<controls.TextLink key={"category-all/" + s.id} label={tr.T("common.see_all")} onClick={func() { s.env.Routes.Explore(store.Query{Category: s.id}) }} />
+		</navigation.AppBar>,
+	}
+	for _, m := range makers {
+		id := m.ID
+		n := len(cat.ChipsIn(id, s.id, ""))
+		children = append(children, <components.MakerRow m={m} count={n} onClick={func() { s.env.Routes.OpenMaker(id, s.id) }} />)
+	}
+	return <components.Column gap={10}>
+		       {...children}
+	       </components.Column>
+}

@@ -3,6 +3,8 @@ package data
 import (
 	"encoding/json"
 	"errors"
+	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
@@ -34,7 +36,11 @@ func OpenCache(dir string) *Cache {
 		return c
 	}
 	if b, err := os.ReadFile(filepath.Join(dir, revsFile)); err == nil {
-		_ = json.Unmarshal(b, &c.revs)
+		// Malformed metadata must not leave a partial or nil map.
+		var revs map[string]string
+		if err := json.Unmarshal(b, &revs); err == nil && revs != nil {
+			c.revs = revs
+		}
 	}
 	return c
 }
@@ -79,11 +85,7 @@ func (c *Cache) Write(path string, content []byte) error {
 	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
 		return err
 	}
-	tmp := p + ".tmp"
-	if err := os.WriteFile(tmp, content, 0o644); err != nil {
-		return err
-	}
-	if err := os.Rename(tmp, p); err != nil {
+	if err := replaceFile(p, content); err != nil {
 		return err
 	}
 	c.revs[path] = Rev(content)
@@ -91,24 +93,29 @@ func (c *Cache) Write(path string, content []byte) error {
 }
 
 // Retain deletes every cached file not in keep.
-func (c *Cache) Retain(keep map[string]string) {
+func (c *Cache) Retain(keep map[string]string) error {
 	c.mu.Lock()
 	defer c.mu.Unlock()
+	var errs []error
 	for path := range c.revs {
 		if _, ok := keep[path]; ok || path == IndexPath {
 			continue
 		}
-		delete(c.revs, path)
-		delete(c.files, path)
-		if c.dir != "" {
-			if p, err := c.local(path); err == nil {
-				os.Remove(p)
+		if c.dir != "" && validPath(path) {
+			if err := os.Remove(filepath.Join(c.dir, filepath.FromSlash(path))); err != nil && !errors.Is(err, fs.ErrNotExist) {
+				errs = append(errs, err)
+				continue // keep the entry to retry cleanup on the next sync
 			}
 		}
+		delete(c.revs, path)
+		delete(c.files, path)
 	}
+	// Rebuild missing metadata for files we verified without downloading.
+	maps.Copy(c.revs, keep)
 	if c.dir != "" {
-		_ = c.saveRevs()
+		errs = append(errs, c.saveRevs())
 	}
+	return errors.Join(errs...)
 }
 
 // Clear deletes everything cached.
@@ -131,15 +138,27 @@ func (c *Cache) saveRevs() error {
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(c.dir, revsFile), b, 0o644)
+	return replaceFile(filepath.Join(c.dir, revsFile), b)
+}
+
+func replaceFile(path string, b []byte) error {
+	tmp := path + ".tmp"
+	if err := os.WriteFile(tmp, b, 0o644); err != nil {
+		return err
+	}
+	return os.Rename(tmp, path)
+}
+
+func validPath(path string) bool {
+	return fs.ValidPath(path) && path != "." && path != revsFile &&
+		!strings.Contains(path, "\\") && !strings.HasSuffix(path, ".tmp") && filepath.IsLocal(path)
 }
 
 // local maps a remote path to a file in the cache directory, refusing
 // paths that would escape it.
 func (c *Cache) local(path string) (string, error) {
-	clean := filepath.Clean(filepath.FromSlash(path))
-	if filepath.IsAbs(clean) || clean == "." || strings.HasPrefix(clean, "..") {
+	if !validPath(path) {
 		return "", errors.New("invalid path " + path)
 	}
-	return filepath.Join(c.dir, clean), nil
+	return filepath.Join(c.dir, filepath.FromSlash(path)), nil
 }

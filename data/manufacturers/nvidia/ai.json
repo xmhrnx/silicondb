@@ -28,7 +28,9 @@
         "sram_kb": 96,
         "fp32_tflops": 0.346,
         "tdp_w": 171,
-        "interface": "PCIe 1.0 x16"
+        "interface": "PCIe 1.0 x16",
+        "pcie_version": "1.0",
+        "pcie_lanes": 16
       },
       "na": [
         "boost_clock_mhz",
@@ -67,7 +69,9 @@
         "fp64_tflops": 0.078,
         "fp32_tflops": 0.622,
         "tdp_w": 188,
-        "interface": "PCIe 2.0 x16"
+        "interface": "PCIe 2.0 x16",
+        "pcie_version": "2.0",
+        "pcie_lanes": 16
       },
       "na": [
         "boost_clock_mhz",
@@ -105,7 +109,9 @@
         "fp64_tflops": 0.515,
         "fp32_tflops": 1.03,
         "tdp_w": 238,
-        "interface": "PCIe 2.0 x16"
+        "interface": "PCIe 2.0 x16",
+        "pcie_version": "2.0",
+        "pcie_lanes": 16
       },
       "na": [
         "boost_clock_mhz",
@@ -143,7 +149,9 @@
         "fp64_tflops": 1.31,
         "fp32_tflops": 3.95,
         "tdp_w": 235,
-        "interface": "PCIe 2.0 x16"
+        "interface": "PCIe 2.0 x16",
+        "pcie_version": "2.0",
+        "pcie_lanes": 16
       },
       "na": [
         "boost_clock_mhz",
@@ -182,7 +190,9 @@
         "fp64_tflops": 2.91,
         "fp32_tflops": 8.73,
         "tdp_w": 300,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "tensor_cores",
@@ -220,7 +230,9 @@
         "fp64_tflops": 0.213,
         "fp32_tflops": 7.0,
         "tdp_w": 250,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "tensor_cores",
@@ -298,7 +310,9 @@
         "fp16_tflops": 0.188,
         "int8_tops": 47.0,
         "tdp_w": 250,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "tensor_cores",
@@ -374,7 +388,9 @@
         "fp16_tflops": 65.0,
         "int8_tops": 130.0,
         "tdp_w": 70,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "bf16_tflops",
@@ -526,7 +542,9 @@
         "fp8_tflops": 1513.0,
         "int8_tops": 1513.0,
         "tdp_w": 350,
-        "interface": "PCIe 5.0 x16"
+        "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16
       }
     },
     {
@@ -632,7 +650,9 @@
         "fp8_tflops": 242.5,
         "int8_tops": 242.5,
         "tdp_w": 72,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       }
     },
     {
@@ -669,7 +689,9 @@
         "fp8_tflops": 733.0,
         "int8_tops": 733.0,
         "tdp_w": 350,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       }
     },
     {

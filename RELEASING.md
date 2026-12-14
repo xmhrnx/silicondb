@@ -6,8 +6,8 @@ Publishing a GitHub release with a tag like `v1.0.0` runs
 the build number. The workflow checks the data and runs the tests, builds every
 package and attaches them to the release. The workflow is written by the Giode
 CLI from `giode.toml`: after changing `[ci]`, `app.platforms` or a store
-section, run `giode ci -f` instead of editing it, then redo the two hand edits
-noted above `[ci]` (the pinned CLI version and `go-version-file: go.mod`).
+section, run `giode ci -f -cli-version v2.0.23-alpha.1`, then replace each
+`go-version: stable` with `go-version-file: go.mod` in the generated workflow.
 
 | Where | What the release gets | Needs |
 | --- | --- | --- |

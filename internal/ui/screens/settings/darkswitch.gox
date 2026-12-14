@@ -1,0 +1,33 @@
+package settings
+
+import (
+	"github.com/xmhrnx/giode/v2"
+	"github.com/xmhrnx/giode/v2/ui/components/toggle"
+	"github.com/xmhrnx/giode/v2/ui/i18n"
+
+	"github.com/mehran9675/silicondb/internal/store"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// darkSwitch turns dark mode on and off. Its label is set when the switch
+// is made, so it is remade when the language changes.
+type darkSwitch struct {
+	store   *store.Store
+	sw      *toggle.Switch
+	version uint64
+}
+
+func newDarkSwitch(st *store.Store) *darkSwitch { return &darkSwitch{store: st} }
+
+func (d *darkSwitch) View() giode.Element {
+	if v := i18n.Version(); d.sw == nil || v != d.version {
+		d.sw = <Input.Switch label={tr.T("settings.dark_mode")} style={{Width: "fill", FontFamily: theme.Family, FontSize: 15}} onChange={func(on bool) {
+			       d.store.SetDark(on)
+			       theme.SetDark(on)
+		       }} />
+		d.sw.SetChecked(d.store.Dark())
+		d.version = v
+	}
+	return d.sw
+}

@@ -81,7 +81,9 @@
         "fp32_tflops": 2.534,
         "fp16_tflops": 5.069,
         "tdp_w": 25,
-        "interface": "PCIe 4.0 x4"
+        "interface": "PCIe 4.0 x4",
+        "pcie_version": "4.0",
+        "pcie_lanes": 4
       },
       "na": [
         "launch_price_usd",
@@ -135,7 +137,9 @@
         "fp32_tflops": 4.198,
         "fp16_tflops": 8.397,
         "tdp_w": 75,
-        "interface": "PCIe 4.0 x8"
+        "interface": "PCIe 4.0 x8",
+        "pcie_version": "4.0",
+        "pcie_lanes": 8
       },
       "na": [
         "cinebench_2024_gpu",
@@ -182,7 +186,9 @@
         "fp32_tflops": 16.79,
         "fp16_tflops": 33.59,
         "tdp_w": 150,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "launch_price_usd",
@@ -233,7 +239,9 @@
         "fp32_tflops": 17.2,
         "fp16_tflops": 34.41,
         "tdp_w": 225,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "cinebench_2024_gpu",
@@ -281,7 +289,9 @@
         "fp32_tflops": 19.66,
         "fp16_tflops": 39.32,
         "tdp_w": 225,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "fp64_tflops",
@@ -319,7 +329,9 @@
         "bf16_tflops": 355.0,
         "int8_tops": 710.0,
         "tdp_w": 300,
-        "interface": "PCIe 5.0 x16"
+        "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16
       },
       "na": [
         "launch_price_usd",
@@ -423,7 +435,9 @@
         "fp32_tflops": 12.29,
         "fp16_tflops": 24.58,
         "tdp_w": 185,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "cinebench_2024_gpu",
@@ -474,7 +488,9 @@
         "fp32_tflops": 14.59,
         "fp16_tflops": 29.18,
         "tdp_w": 190,
-        "interface": "PCIe 4.0 x8"
+        "interface": "PCIe 4.0 x8",
+        "pcie_version": "4.0",
+        "pcie_lanes": 8
       },
       "na": [
         "cinebench_2024_gpu",
@@ -525,7 +541,9 @@
         "fp32_tflops": 12.67,
         "fp16_tflops": 25.34,
         "tdp_w": 150,
-        "interface": "PCIe 4.0 x8"
+        "interface": "PCIe 4.0 x8",
+        "pcie_version": "4.0",
+        "pcie_lanes": 8
       },
       "na": [
         "cinebench_2024_gpu",
@@ -573,7 +591,9 @@
         "fp16_tflops": 24.58,
         "int8_tops": 197,
         "tdp_w": 200,
-        "interface": "PCIe 5.0 x8"
+        "interface": "PCIe 5.0 x8",
+        "pcie_version": "5.0",
+        "pcie_lanes": 8
       },
       "na": [
         "launch_price_usd",

@@ -1659,6 +1659,7 @@
         "memory_channels": 2,
         "tdp_w": 95,
         "interface": "PCIe 3.0 (24 lanes)",
+        "pcie_version": "3.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -1729,6 +1730,7 @@
         "ecc_memory": true,
         "tdp_w": 65,
         "interface": "PCIe 3.0 (24 lanes)",
+        "pcie_version": "3.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -1794,6 +1796,7 @@
         "memory_channels": 8,
         "tdp_w": 180,
         "interface": "PCIe 3.0 (128 lanes)",
+        "pcie_version": "3.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -1859,6 +1862,7 @@
         "memory_channels": 2,
         "tdp_w": 65,
         "interface": "PCIe 3.0 (24 lanes)",
+        "pcie_version": "3.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -1924,6 +1928,7 @@
         "memory_channels": 4,
         "tdp_w": 180,
         "interface": "PCIe 3.0 (64 lanes)",
+        "pcie_version": "3.0",
         "pcie_lanes": 64,
         "instruction_sets": [
           "MMX",
@@ -1994,6 +1999,7 @@
         "ecc_memory": true,
         "tdp_w": 105,
         "interface": "PCIe 3.0 (24 lanes)",
+        "pcie_version": "3.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -2064,6 +2070,7 @@
         "ecc_memory": true,
         "tdp_w": 65,
         "interface": "PCIe 3.0 (24 lanes)",
+        "pcie_version": "3.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -2129,6 +2136,7 @@
         "memory_channels": 4,
         "tdp_w": 250,
         "interface": "PCIe 3.0 (64 lanes)",
+        "pcie_version": "3.0",
         "pcie_lanes": 64,
         "instruction_sets": [
           "MMX",
@@ -2199,6 +2207,7 @@
         "ecc_memory": true,
         "tdp_w": 105,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -2269,6 +2278,7 @@
         "ecc_memory": true,
         "tdp_w": 65,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -2339,6 +2349,7 @@
         "ecc_memory": true,
         "tdp_w": 65,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -2404,6 +2415,7 @@
         "memory_channels": 8,
         "tdp_w": 225,
         "interface": "PCIe 4.0 (128 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -2473,6 +2485,7 @@
         "ecc_memory": true,
         "tdp_w": 105,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -2543,6 +2556,7 @@
         "ecc_memory": true,
         "tdp_w": 280,
         "interface": "PCIe 4.0 (88 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 88,
         "instruction_sets": [
           "MMX",
@@ -2608,6 +2622,7 @@
         "memory_channels": 2,
         "tdp_w": 65,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -2678,6 +2693,7 @@
         "ecc_memory": true,
         "tdp_w": 105,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -2748,6 +2764,7 @@
         "ecc_memory": true,
         "tdp_w": 105,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -2818,6 +2835,7 @@
         "ecc_memory": true,
         "tdp_w": 105,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -2888,6 +2906,7 @@
         "ecc_memory": true,
         "tdp_w": 65,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -2953,6 +2972,7 @@
         "memory_channels": 8,
         "tdp_w": 280,
         "interface": "PCIe 4.0 (128 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -3018,6 +3038,7 @@
         "memory_channels": 8,
         "tdp_w": 280,
         "interface": "PCIe 4.0 (128 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -3083,6 +3104,7 @@
         "memory_channels": 8,
         "tdp_w": 280,
         "interface": "PCIe 4.0 (128 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -3153,6 +3175,7 @@
         "ecc_memory": true,
         "tdp_w": 105,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -3230,6 +3253,7 @@
         "ecc_memory": true,
         "tdp_w": 170,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -3309,6 +3333,7 @@
         "ecc_memory": true,
         "tdp_w": 170,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -3388,6 +3413,7 @@
         "ecc_memory": true,
         "tdp_w": 105,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -3467,6 +3493,7 @@
         "ecc_memory": true,
         "tdp_w": 105,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -3535,6 +3562,7 @@
         "memory_channels": 12,
         "tdp_w": 360,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -3615,6 +3643,7 @@
         "ecc_memory": true,
         "tdp_w": 65,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -3695,6 +3724,7 @@
         "ecc_memory": true,
         "tdp_w": 65,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -3774,6 +3804,7 @@
         "ecc_memory": true,
         "tdp_w": 65,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -3852,6 +3883,7 @@
         "ecc_memory": false,
         "tdp_w": 55,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -3934,6 +3966,7 @@
         "ecc_memory": true,
         "tdp_w": 120,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -4012,6 +4045,7 @@
         "ecc_memory": true,
         "tdp_w": 120,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -4091,6 +4125,7 @@
         "ecc_memory": true,
         "tdp_w": 120,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -4159,6 +4194,7 @@
         "memory_channels": 12,
         "tdp_w": 360,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -4225,6 +4261,7 @@
         "memory_channels": 12,
         "tdp_w": 400,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -4295,6 +4332,7 @@
         "memory_channels": 2,
         "tdp_w": 105,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -4363,6 +4401,7 @@
         "ecc_memory": true,
         "tdp_w": 65,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -4430,6 +4469,7 @@
         "memory_channels": 6,
         "tdp_w": 200,
         "interface": "PCIe 5.0 (96 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 96,
         "instruction_sets": [
           "MMX",
@@ -4702,6 +4742,7 @@
         "memory_channels": 8,
         "tdp_w": 350,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -4776,6 +4817,7 @@
         "ecc_memory": true,
         "tdp_w": 105,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "MMX",
@@ -4841,6 +4883,7 @@
         "memory_channels": 2,
         "tdp_w": 170,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -4921,6 +4964,7 @@
         "ecc_memory": true,
         "tdp_w": 65,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -5001,6 +5045,7 @@
         "ecc_memory": true,
         "tdp_w": 65,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -5077,6 +5122,7 @@
         "ecc_memory": true,
         "tdp_w": 170,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -5157,6 +5203,7 @@
         "ecc_memory": true,
         "tdp_w": 120,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -5236,6 +5283,7 @@
         "ecc_memory": true,
         "tdp_w": 65,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -5303,6 +5351,7 @@
         "memory_channels": 12,
         "tdp_w": 500,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -5370,6 +5419,7 @@
         "memory_channels": 12,
         "tdp_w": 500,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -5438,6 +5488,7 @@
         "memory_channels": 12,
         "tdp_w": 400,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -5506,6 +5557,7 @@
         "memory_channels": 12,
         "tdp_w": 400,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -5574,6 +5626,7 @@
         "memory_channels": 12,
         "tdp_w": 360,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -5642,6 +5695,7 @@
         "memory_channels": 12,
         "tdp_w": 280,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -5710,6 +5764,7 @@
         "memory_channels": 12,
         "tdp_w": 320,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -5778,6 +5833,7 @@
         "memory_channels": 12,
         "tdp_w": 125,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -5860,6 +5916,7 @@
         "ecc_memory": true,
         "tdp_w": 120,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -5928,6 +5985,7 @@
         "memory_channels": 2,
         "tdp_w": 65,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -6007,6 +6065,7 @@
         "ecc_memory": true,
         "tdp_w": 55,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -6089,6 +6148,7 @@
         "ecc_memory": true,
         "tdp_w": 170,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -6170,6 +6230,7 @@
         "ecc_memory": true,
         "tdp_w": 120,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -6239,6 +6300,7 @@
         "memory_channels": 2,
         "tdp_w": 170,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -6306,6 +6368,7 @@
         "memory_channels": 2,
         "tdp_w": 170,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -6577,6 +6640,7 @@
         "memory_channels": 8,
         "tdp_w": 350,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -6645,6 +6709,7 @@
         "memory_channels": 8,
         "tdp_w": 350,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "MMX",
@@ -6727,6 +6792,7 @@
         "ecc_memory": true,
         "tdp_w": 120,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",
@@ -6807,6 +6873,7 @@
         "ecc_memory": true,
         "tdp_w": 200,
         "interface": "PCIe 5.0 (28 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 28,
         "instruction_sets": [
           "MMX",

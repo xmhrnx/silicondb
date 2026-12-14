@@ -24,12 +24,18 @@ users one small download, not the whole database.
    `index.json` with fresh revisions and counts.
 3. Commit and push.
 
+The [RP2350 variant table](https://github.com/raspberrypi/documentation/blob/master/documentation/asciidoc/microcontrollers/microcontroller-chips/rp2350.adoc)
+lists package, flash, GPIO, ADC and PWM differences. The original
+`raspberry-pi-rp2350` ID remains attached to the 48-GPIO RP2350B so existing
+comparisons and recent history still resolve.
+
 ### Filling in missing specs
 
 `cmd/enrich` adds specs a chip is missing from public sources, so a new entry doesn't have to
 be complete by hand:
 
 ```sh
+go run ./cmd/enrich -offline -sources '' -since 0  # derive local specs across all years
 go run ./cmd/enrich -dry            # report what would be added, write nothing
 go run ./cmd/enrich -only intel     # one manufacturer
 go run ./cmd/enrich -category cpu -since 2015
@@ -39,6 +45,10 @@ go run ./cmd/enrich                 # every shard
 It only fills specs that are absent and removes them from the chip's `na` list, so values
 written by hand always win and re-running it is safe. Afterwards run `cmd/indexgen` to refresh
 `index.json`.
+
+Local derivation reads memory speeds from `memory_type` and PCIe versions
+and lane counts from unambiguous `interface` strings such as `PCIe 4.0 x16`
+or `PCIe 5.0 (28 lanes)`. Mixed-generation descriptions are skipped.
 
 Sources, all of which allow automated access through their robots.txt:
 

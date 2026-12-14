@@ -1,0 +1,75 @@
+package components
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/format"
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// ChipRow is a list row for a chip: its category icon, name, maker and
+// year, and its headline spec. Tapping it calls onClick. scope keeps the
+// press state of a chip apart when it appears in two lists at once.
+func ChipRow(scope string, cat *model.Catalog, chip *model.Chip, onClick func()) giode.Element {
+	return giode.Keyed("chiprow/"+scope, chip, func() *giode.PressableElement {
+		return <pressable content={func(s giode.PressState) giode.Element {
+			       return chipRowContent(cat, chip, s)
+		       }} label={chip.Name} onClick={func(giode.ClickEvent) { onClick() }} />
+	})
+}
+
+func chipRowContent(cat *model.Catalog, chip *model.Chip, s giode.PressState) giode.Element {
+	c := cat.Schema.Category(chip.Category)
+	bg := theme.Surface
+	if s.Pressed {
+		bg = theme.Pressed()
+	} else if s.Hovered {
+		bg = theme.Raised()
+	}
+	sub := cat.MakerName(chip.Manufacturer)
+	if g := chip.GenerationName(); g != "" && g != chip.Name {
+		sub += " · " + g
+	}
+
+	var trailing giode.Element = <box />
+	if keys := cat.Schema.HighlightsFor(chip, 1); len(keys) > 0 {
+		f := cat.Schema.Field(keys[0])
+		trailing = <stack style={{Align: "end", Gap: 2}}>
+			           <text style={{
+				           FontFamily: theme.Family, FontSize: 13.5, FontWeight: "semibold", Color: theme.Text,
+				           MaxLines: 1, TextOverflow: "ellipsis",
+			           }}>{tr.Value(f, keys[0], chip.Specs[keys[0]])}</text>
+			           <text style={{FontFamily: theme.Family, FontSize: 11, Color: theme.Muted, MaxLines: 1}}>{tr.Label(f, keys[0])}</text>
+		           </stack>
+	}
+
+	return <row style={{
+		       Width: "fill", Align: "center", Gap: 14, Wrap: "nowrap",
+		       Padding:      "12 14",
+		       Background:   bg,
+		       BorderRadius: 18,
+		       BorderWidth:  1,
+		       BorderColor:  theme.Border,
+	       }}>
+		       <IconBadge icon={c.Icon} color={c.Color} size={44} />
+		       <stack style={{FlexGrow: 1, Gap: 3}}>
+			       <text style={{
+				       FontFamily: theme.Family, FontSize: 15.5, FontWeight: "semibold", Color: theme.Text,
+				       MaxLines: 1, TextOverflow: "ellipsis",
+			       }}>{chip.Name}</text>
+			       <text style={{
+				       FontFamily: theme.Family, FontSize: 12.5, Color: theme.Muted,
+				       MaxLines: 1, TextOverflow: "ellipsis",
+			       }}>{sub}</text>
+			       <row style={{Gap: 6, Align: "center", Padding: giode.Inset{Top: 3}}}>
+				       <CategoryBadge c={c} />
+				       <text style={{FontFamily: theme.Family, FontSize: 11.5, Color: theme.Muted}}>{format.Date(chip.Released)}</text>
+			       </row>
+		       </stack>
+		       <box style={{MaxWidth: 120}}>
+			       {trailing}
+		       </box>
+	       </row>
+}

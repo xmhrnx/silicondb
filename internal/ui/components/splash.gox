@@ -1,0 +1,52 @@
+package components
+
+import (
+	"bytes"
+	"image"
+	"image/png"
+	"sync"
+
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/assets"
+	"github.com/mehran9675/silicondb/internal/store"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// splashBackground is the launch screen's colour (app.splash_color in
+// giode.toml), so the system launch screen flows into this one.
+const splashBackground = "#08090D"
+
+var (
+	logoOnce sync.Once
+	logo     image.Image
+)
+
+// Splash fills the screen while the first download runs, before there is
+// anything to show: the launch screen's logo, with progress below it.
+func Splash(st store.SyncStatus) giode.Element {
+	logoOnce.Do(func() { logo, _ = png.Decode(bytes.NewReader(assets.Logo)) })
+	label := tr.T("splash.connecting")
+	var progress giode.Element = <spinner style={{Width: 22, Height: 22, Color: "#A78BFA"}} />
+	if st.Total > 0 {
+		label = tr.T("splash.downloading")
+		progress = <box style={{Width: 200}}>
+			           <giode.Progress value={float32(st.Done) / float32(st.Total)} style={{Height: 4, Color: "#A78BFA", Background: "#1E2029"}} />
+		           </box>
+	}
+	var mark giode.Element = <theme.Icon name="cpu" size={120} color="#FFFFFF" />
+	if logo != nil {
+		mark = <image image={logo} style={{Width: 200, Height: 200}} />
+	}
+	return <stack style={{
+		       Width: "fill", Height: "fill", Align: "center", Justify: "center", Gap: 14,
+		       Background: splashBackground,
+	       }}>
+		       {mark}
+		       <text style={{FontFamily: theme.Family, FontSize: 24, FontWeight: "bold", Color: "#F4F5F9"}}>{tr.T("app.name")}</text>
+		       <text style={{FontFamily: theme.Family, FontSize: 14, Color: "#8A8FA3"}}>{label}</text>
+		       <box style={{Height: 8}} />
+		       {progress}
+	       </stack>
+}

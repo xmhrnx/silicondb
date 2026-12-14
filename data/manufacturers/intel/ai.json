@@ -212,6 +212,8 @@
         "fp8_tflops": 1835,
         "tdp_w": 600,
         "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16,
         "connectivity": [
           "22x 200GbE RoCE v2"
         ]

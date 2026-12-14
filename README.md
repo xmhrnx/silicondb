@@ -4,7 +4,7 @@ A mobile app with the specifications of processing chips — CPUs, GPUs, APUs, S
 TPUs/NPUs and other AI accelerators, microcontrollers, DSPs and FPGAs — from every
 manufacturer and every era. Built in Go with
 [giode](https://github.com/xmhrnx/giode) and packaged with the
-[giode CLI](https://github.com/xmhrnx/giode-cli).
+[Giode CLI](https://github.com/xmhrnx/giode/tree/main/cli).
 Website: <https://xmhrnx.github.io/silicondb/>.
 
 ## Features
@@ -59,10 +59,13 @@ Change it at build time with
 
 ## Building
 
-Requires Go 1.26+ and the giode CLI:
+Use Go 1.26.6 or later and the same Giode version as `go.mod`. The UI is
+written in GOX. The CLI compiles `.gox` files through a temporary overlay,
+so use it for running, packaging and testing the app. Plain Go commands
+still work for the data tools and backend tests.
 
 ```sh
-go install github.com/xmhrnx/giode-cli/cmd/giode@latest
+go install github.com/xmhrnx/giode/v2/cli/cmd/giode@v2.0.23-alpha.1
 giode doctor                 # what each target needs
 giode run android            # build, install and launch on a connected phone
 giode build android          # dist/android/Silicon DB.apk
@@ -73,7 +76,7 @@ giode run                    # on this computer
 ### Releases
 
 `.github/workflows/release.yml` is written by `giode ci` from `giode.toml` (`app.platforms`
-and `[ci]`); rerun `giode ci -f` after changing those rather than editing it. Publishing a
+and `[ci]`); see [RELEASING.md](RELEASING.md) for regeneration instructions. Publishing a
 GitHub release builds the Android APK and AAB and the iOS IPA, with the release tag as the
 version and the run number as the build number, and attaches them to the release. Nothing is
 built on ordinary pushes. Signing uses repository secrets:
@@ -94,7 +97,8 @@ the app's dark background; the in-app splash shown during the first download con
 ## Project layout
 
 ```
-main.go                     entry point
+main.gox                    application entry point
+bootstrap.go                platform storage and store initialization
 assets/                     embedded fonts (Inter), SVG icons, app icon, translations
                             (locales/) and open-source licenses (licenses.json)
 cmd/indexgen/               data validator and index generator
@@ -112,7 +116,10 @@ internal/
     tr/                     translation helpers and the language list
     nav/                    tab and stack navigation
     env/                    what screens share
-    components/             reusable widgets, one per file
+    components/             shared GOX layouts, cards, lists and badges
+      controls/             buttons, filters and search
+      navigation/           app bar and bottom tabs
+      specs/                specifications and benchmark displays
     screens/                home, explore, detail, makers, maker, compare, settings, licenses
     app/                    assembles the screens into the app
 ```
@@ -124,12 +131,15 @@ UI text lives in `assets/locales/<language>.json`, one file per language, read w
 translated under `spec.<key>`, `group.<id>` and `category.<id>.name`/`.title`; a field added
 to the schema later shows its English label until a translation is added. To add a language,
 copy `en.json`, translate it (plus those schema keys) and add it to
-`internal/ui/tr/languages.go`.
+`internal/ui/tr/languages.gox`.
 
 ## Tests
 
 ```sh
-go test ./internal/...
+go run ./cmd/indexgen -check
+giode fmt -check .
+giode test ./...
+giode test -race ./...       # race detector on supported hosts
 ```
 
 ## License

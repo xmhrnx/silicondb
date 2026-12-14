@@ -1,0 +1,13 @@
+package main
+
+import (
+	"log"
+
+	"github.com/mehran9675/silicondb/internal/ui/app"
+)
+
+func main() {
+	if err := app.New(newStore()).Run(); err != nil {
+		log.Fatal(err)
+	}
+}

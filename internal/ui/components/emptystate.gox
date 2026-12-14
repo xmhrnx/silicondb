@@ -1,0 +1,22 @@
+package components
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+)
+
+// EmptyState fills a screen that has nothing to show, with an optional
+// action below the message.
+func EmptyState(icon, title, message string, action giode.Element) giode.Element {
+	return <stack style={{Width: "fill", Align: "center", Justify: "center", Gap: 10, Padding: "48 24"}}>
+		       <IconBadge icon={icon} color={theme.Primary} size={64} />
+		       <text style={theme.Heading().With(giode.Styles{TextAlign: "center"})}>{title}</text>
+		       <box style={{MaxWidth: 300}}>
+			       <text style={theme.Caption().With(giode.Styles{FontSize: 14, TextAlign: "center", LineHeight: 20})}>{message}</text>
+		       </box>
+		       <visible if={action != nil}>
+			       <box style={{Padding: "8 0 0"}}>{action}</box>
+		       </visible>
+	       </stack>
+}

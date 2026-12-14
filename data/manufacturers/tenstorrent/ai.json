@@ -24,7 +24,9 @@
         "fp16_tflops": 83,
         "fp8_tflops": 332,
         "tdp_w": 200,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "transistors",
@@ -60,7 +62,9 @@
         "fp16_tflops": 55,
         "fp8_tflops": 221,
         "tdp_w": 75,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "transistors",
@@ -96,7 +100,9 @@
         "fp16_tflops": 74,
         "fp8_tflops": 262,
         "tdp_w": 160,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "transistors",
@@ -132,7 +138,9 @@
         "fp16_tflops": 131,
         "fp8_tflops": 466,
         "tdp_w": 300,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "transistors",
@@ -169,7 +177,9 @@
         "fp16_tflops": 166,
         "fp8_tflops": 664,
         "tdp_w": 300,
-        "interface": "PCIe 5.0 x16"
+        "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16
       },
       "na": [
         "transistors",
@@ -206,7 +216,9 @@
         "fp16_tflops": 194,
         "fp8_tflops": 774,
         "tdp_w": 300,
-        "interface": "PCIe 5.0 x16"
+        "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16
       },
       "na": [
         "transistors",

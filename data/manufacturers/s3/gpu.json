@@ -459,7 +459,9 @@
         "memory_bus_bits": 128,
         "memory_clock_mhz": 450,
         "memory_bandwidth_gbs": 14.4,
-        "interface": "PCIe 1.0 x16"
+        "interface": "PCIe 1.0 x16",
+        "pcie_version": "1.0",
+        "pcie_lanes": 16
       },
       "na": [
         "launch_price_usd",
@@ -503,7 +505,9 @@
         "memory_bus_bits": 128,
         "memory_clock_mhz": 700,
         "memory_bandwidth_gbs": 22.4,
-        "interface": "PCIe 1.0 x16"
+        "interface": "PCIe 1.0 x16",
+        "pcie_version": "1.0",
+        "pcie_lanes": 16
       },
       "na": [
         "launch_price_usd",
@@ -544,7 +548,9 @@
         "memory_bus_bits": 64,
         "memory_clock_mhz": 800,
         "memory_bandwidth_gbs": 12.8,
-        "interface": "PCIe 2.0 x16"
+        "interface": "PCIe 2.0 x16",
+        "pcie_version": "2.0",
+        "pcie_lanes": 16
       },
       "na": [
         "codename",
@@ -587,7 +593,9 @@
         "memory_bus_bits": 64,
         "memory_clock_mhz": 850,
         "memory_bandwidth_gbs": 13.6,
-        "interface": "PCIe 2.0 x16"
+        "interface": "PCIe 2.0 x16",
+        "pcie_version": "2.0",
+        "pcie_lanes": 16
       },
       "na": [
         "codename",

@@ -1,0 +1,43 @@
+package navigation
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// BottomNav is the tab bar along the bottom of the screen. Create it once.
+type BottomNav struct {
+	tabs     []NavTab
+	items    []*giode.PressableElement
+	selected func() int
+}
+
+// NewBottomNav returns a bar of tabs; selected reports the active tab and
+// onSelect is called with the tab tapped.
+func NewBottomNav(tabs []NavTab, selected func() int, onSelect func(i int)) *BottomNav {
+	n := &BottomNav{tabs: tabs, selected: selected}
+	for i, t := range tabs {
+		n.items = append(n.items, <pressable content={func(s giode.PressState) giode.Element {
+			                          return navTabItem(t, n.selected() == i, s)
+		                          }} label={tr.T(t.Label)} onClick={func(giode.ClickEvent) { onSelect(i) }} />)
+	}
+	return n
+}
+
+// View lays the bar out.
+func (n *BottomNav) View() giode.Element {
+	cells := make([]giode.Element, len(n.items))
+	for i, it := range n.items {
+		cells[i] = <box style={{FlexGrow: 1}}>
+			           {it.Label(tr.T(n.tabs[i].Label))}
+		           </box>
+	}
+	return <stack style={{Width: "fill", Align: "center", Background: theme.Surface}}>
+		       <divider style={{Color: theme.Border}} />
+		       <row style={{Width: "fill", MaxWidth: 640, Wrap: "nowrap", Padding: "2 8"}}>
+			       {...cells}
+		       </row>
+	       </stack>
+}

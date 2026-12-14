@@ -1,0 +1,73 @@
+package detail
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/format"
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/ui/env"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// hero is the chip's banner in its category color: icon, name, maker,
+// family and release date.
+func hero(e *env.Env, cat *model.Catalog, chip *model.Chip) giode.Element {
+	c := cat.Schema.Category(chip.Category)
+	maker := giode.Keyed("detail-maker", chip, func() *giode.PressableElement {
+		id := chip.Manufacturer
+		return <pressable content={func(s giode.PressState) giode.Element {
+			       bg := giode.Mix("#FFFFFF", c.Color, 0.18)
+			       if s.Pressed {
+				       bg = giode.Mix("#FFFFFF", c.Color, 0.30)
+			       }
+			       return <row style={{
+				              Gap: 6, Align: "center", Wrap: "nowrap",
+				              Padding: "6 12", Background: bg, BorderRadius: theme.RadiusPill,
+			              }}>
+				              <theme.Icon name="factory" size={14} color="#FFFFFF" />
+				              <text style={{FontFamily: theme.Family, FontSize: 13, FontWeight: "semibold", Color: "#FFFFFF"}}>{cat.MakerName(id)}</text>
+				              <theme.Icon name="chevron-right" size={14} color="#FFFFFF" />
+			              </row>
+		       }} label={cat.MakerName(id)} onClick={func(giode.ClickEvent) { e.Routes.OpenMaker(id, chip.Category) }} />
+	})
+
+	meta := tr.CategoryTitle(c)
+	if g := chip.GenerationName(); g != "" {
+		meta = g + " · " + tr.CategoryName(c)
+	}
+	return <box style={{
+		       FlexDirection:      "column",
+		       Width:              "fill",
+		       Gap:                14,
+		       Padding:            22,
+		       BorderRadius:       26,
+		       Background:         c.Color,
+		       BackgroundGradient: theme.AccentGradient(c.Color),
+		       BoxShadow:          giode.BoxShadow{Y: 12, Blur: 30, Color: c.Color + "40"},
+		       Overflow:           "hidden",
+	       }}>
+		       <row style={{Gap: 8, Align: "center"}}>
+			       <box style={{
+				       Width: 48, Height: 48, Align: "center", Justify: "center",
+				       Background: giode.Mix("#FFFFFF", c.Color, 0.22), BorderRadius: 15,
+			       }}>
+				       <theme.Icon name={c.Icon} size={26} color="#FFFFFF" />
+			       </box>
+		       </row>
+		       <stack style={{Gap: 4}}>
+			       <text style={{FontFamily: theme.Family, FontSize: 30, FontWeight: "bold", Color: "#FFFFFF", LineHeight: 36}}>{chip.Name}</text>
+			       <text style={{FontFamily: theme.Family, FontSize: 14, Color: giode.Mix("#FFFFFF", c.Color, 0.82)}}>{meta}</text>
+		       </stack>
+		       <row style={{Gap: 8, Align: "center"}}>
+			       {maker}
+			       <row style={{
+				       Gap: 6, Align: "center", Wrap: "nowrap",
+				       Padding: "6 12", Background: giode.Mix("#000000", c.Color, 0.18), BorderRadius: theme.RadiusPill,
+			       }}>
+				       <theme.Icon name="calendar" size={14} color="#FFFFFF" />
+				       <text style={{FontFamily: theme.Family, FontSize: 13, FontWeight: "semibold", Color: "#FFFFFF"}}>{format.Date(chip.Released)}</text>
+			       </row>
+		       </row>
+	       </box>
+}

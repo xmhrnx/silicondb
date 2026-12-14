@@ -1,0 +1,40 @@
+package components
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// CategoryTile is a tappable tile for a category with its chip count.
+func CategoryTile(c model.Category, count int, onClick func()) giode.Element {
+	return giode.Keyed("categorytile", c.ID, func() *giode.PressableElement {
+		return <pressable content={func(s giode.PressState) giode.Element {
+			       bg := theme.Surface
+			       if s.Pressed {
+				       bg = theme.Pressed()
+			       } else if s.Hovered {
+				       bg = theme.Raised()
+			       }
+			       return <stack style={{
+				              Width: "fill", Gap: 12,
+				              Padding:      16,
+				              Background:   bg,
+				              BorderRadius: theme.RadiusCard,
+				              BorderWidth:  1,
+				              BorderColor:  theme.Border,
+			              }}>
+				              <row style={{Width: "fill", Justify: "space-between", Align: "start", Wrap: "nowrap"}}>
+					              <IconBadge icon={c.Icon} color={c.Color} size={42} />
+					              <text style={{FontFamily: theme.Family, FontSize: 13, FontWeight: "semibold", Color: theme.Muted}}>{count}</text>
+				              </row>
+				              <stack style={{Gap: 2}}>
+					              <text style={theme.Strong().With(giode.Styles{FontSize: 16})}>{tr.CategoryName(c)}</text>
+					              <text style={theme.Caption().With(giode.Styles{MaxLines: 2, LineHeight: 17, TextOverflow: giode.TextOverflowEllipsis, Height: 34})}>{tr.CategoryTitle(c)}</text>
+				              </stack>
+			              </stack>
+		       }} label={tr.CategoryName(c)} onClick={func(giode.ClickEvent) { onClick() }} />
+	})
+}

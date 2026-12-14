@@ -1,0 +1,46 @@
+package components
+
+import (
+	"fmt"
+
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/store"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// SyncBanner reports a running or failed sync above content that is
+// already showing. It renders nothing otherwise.
+func SyncBanner(st store.SyncStatus) giode.Element {
+	switch st.Phase {
+	case store.Syncing:
+		label := tr.T("sync.checking")
+		if st.Total > 0 {
+			label = tr.T("sync.updating", "done", fmt.Sprint(st.Done), "total", fmt.Sprint(st.Total))
+		}
+		children := []giode.Element{
+			<row style={{Gap: 10, Align: "center", Wrap: "nowrap"}}>
+				<spinner style={{Width: 16, Height: 16, Color: theme.Primary}} />
+				<text style={theme.Caption().With(giode.Styles{Color: theme.Text})}>{label}</text>
+			</row>,
+		}
+		if st.Total > 0 {
+			children = append(children, <progress value={float32(st.Done) / float32(st.Total)} style={{Height: 4, Color: theme.Primary, Background: theme.Faint()}} />)
+		}
+		return <Card st={giode.Styles{Gap: 10, Padding: giode.SymmetricInset(14, 12), BorderRadius: 14}}>
+			       {...children}
+		       </Card>
+	case store.Failed:
+		return <Card st={giode.Styles{Padding: giode.SymmetricInset(14, 12), BorderRadius: 14, BorderColor: theme.Tint(theme.Danger, 0.4)}}>
+			       <row style={{Gap: 10, Align: "center", Wrap: "nowrap"}}>
+				       <theme.Icon name="alert" size={18} color={theme.Danger} />
+				       <stack style={{FlexGrow: 1, Gap: 2}}>
+					       <text style={theme.Strong().With(giode.Styles{FontSize: 14})}>{tr.T("sync.failed")}</text>
+					       <text style={theme.Caption().With(giode.Styles{MaxLines: 2, TextOverflow: giode.TextOverflowEllipsis})}>{tr.T("sync.offline_copy", "error", st.Err)}</text>
+				       </stack>
+			       </row>
+		       </Card>
+	}
+	return nil
+}

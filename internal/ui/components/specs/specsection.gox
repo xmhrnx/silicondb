@@ -1,0 +1,27 @@
+package specs
+
+import (
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+)
+
+// SpecLine is a formatted spec ready to show.
+type SpecLine struct {
+	Label, Value string
+}
+
+// SpecSection is a card with a group title and its spec lines.
+func SpecSection(title string, lines []SpecLine) giode.Element {
+	rows := make([]giode.Element, 0, len(lines)+1)
+	rows = append(rows, <box style={{Padding: giode.Inset{Bottom: 4}}}>
+		                    <text style={theme.Overline().With(giode.Styles{Color: theme.Primary})}>{title}</text>
+	                    </box>)
+	for i, l := range lines {
+		rows = append(rows, <SpecRow label={l.Label} value={l.Value} last={i == len(lines)-1} />)
+	}
+	return <components.Card st={giode.Styles{Padding: giode.Inset{Top: 16, Bottom: 6, Left: 16, Right: 16}}}>
+		       {...rows}
+	       </components.Card>
+}

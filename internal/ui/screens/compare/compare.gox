@@ -1,0 +1,75 @@
+// Package compare shows chips side by side.
+package compare
+
+import (
+	"fmt"
+	"strings"
+
+	"github.com/xmhrnx/giode/v2"
+	"github.com/xmhrnx/giode/v2/ui/components/scroll"
+	"github.com/xmhrnx/giode/v2/ui/i18n"
+
+	"github.com/mehran9675/silicondb/internal/config"
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/store"
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/mehran9675/silicondb/internal/ui/components/controls"
+	"github.com/mehran9675/silicondb/internal/ui/components/navigation"
+	"github.com/mehran9675/silicondb/internal/ui/env"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// Screen is the Compare tab.
+type Screen struct {
+	env    *env.Env
+	scroll *scroll.Scroll
+	table  *scroll.Scroll
+	browse *giode.ButtonElement
+}
+
+// New returns the Compare screen.
+func New(e *env.Env) *Screen {
+	s := &Screen{env: e}
+	s.scroll = <scroll content={s.memo} style={{ScrollBar: giode.ScrollBar{HiddenMaxWidth: 600}}} />
+	s.table = <scroll content={s.tableView} axis={giode.Horizontal} />
+	s.browse = <button style={{BorderRadius: 14, Padding: "12 20"}} onClick={func() { e.Routes.Explore(store.Query{}) }}>{tr.T("compare.browse")}</button>
+	return s
+}
+
+// View lays the screen out.
+func (s *Screen) View() giode.Element { return s.scroll }
+
+func (s *Screen) chips() []*model.Chip {
+	cat := s.env.Store.Catalog.Get()
+	var out []*model.Chip
+	for _, id := range s.env.Store.Compare() {
+		if c := cat.Chip(id); c != nil {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
+// memo replays the screen's last drawing until something it shows
+// changes: the catalog or sync status (States, tracked by Memo), the
+// language, or the deps passed here.
+func (s *Screen) memo() giode.Element {
+	return giode.Memo(s, s.content, i18n.Version(), strings.Join(s.env.Store.Compare(), ","), giode.Compact())
+}
+
+func (s *Screen) content() giode.Element {
+	chips := s.chips()
+	sub := tr.T("compare.count", "count", fmt.Sprint(len(chips)), "max", fmt.Sprint(config.MaxCompare))
+	s.browse.Label(tr.T("compare.browse"))
+	return <components.Column gap={16}>
+		       <navigation.AppBar leading={nil} title={tr.T("compare.title")} subtitle={sub}>
+			       <visible if={len(chips) > 0}>
+				       <controls.TextLink key="compare-clear" label={tr.T("common.clear")} onClick={s.env.Store.ClearCompare} />
+			       </visible>
+		       </navigation.AppBar>
+		       <visible if={len(chips) == 0}>
+			       <components.EmptyState icon="compare" title={tr.T("compare.empty.title")} message={tr.T("compare.empty.message")} action={s.browse} />
+		       </visible>
+		       <visible if={len(chips) > 0}>{s.table}</visible>
+	       </components.Column>
+}

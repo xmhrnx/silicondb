@@ -20,7 +20,8 @@
         "memory_size_mb": 1572864,
         "sram_kb": 327680,
         "bf16_tflops": 325,
-        "interface": "PCIe 4.0"
+        "interface": "PCIe 4.0",
+        "pcie_version": "4.0"
       },
       "na": [
         "die_size_mm2",
@@ -54,7 +55,8 @@
         "memory_size_mb": 1048576,
         "sram_kb": 655360,
         "bf16_tflops": 688,
-        "interface": "PCIe 4.0"
+        "interface": "PCIe 4.0",
+        "pcie_version": "4.0"
       },
       "na": [
         "codename",
@@ -90,7 +92,8 @@
         "memory_size_mb": 65536,
         "sram_kb": 532480,
         "bf16_tflops": 638,
-        "interface": "PCIe 5.0"
+        "interface": "PCIe 5.0",
+        "pcie_version": "5.0"
       },
       "na": [
         "codename",

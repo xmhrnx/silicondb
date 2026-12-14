@@ -1,0 +1,61 @@
+// Package explore is the searchable, filterable list of every chip.
+package explore
+
+import (
+	"github.com/xmhrnx/giode/v2"
+	"github.com/xmhrnx/giode/v2/ui/components/lazylist"
+
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/store"
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/mehran9675/silicondb/internal/ui/components/controls"
+	"github.com/mehran9675/silicondb/internal/ui/env"
+)
+
+// headerKey identifies the filter header, the list's first row.
+const headerKey = "explore-header"
+
+// Screen is the Explore tab.
+type Screen struct {
+	env    *env.Env
+	search *controls.SearchBar
+	sort   *controls.Segmented
+	list   *lazylist.List
+
+	query   store.Query
+	results []*model.Chip
+	ranFor  store.Query
+	ranOn   *model.Catalog
+}
+
+// New returns the Explore screen.
+func New(e *env.Env) *Screen {
+	s := &Screen{env: e}
+	s.search = <controls.NewSearchBar hint="explore.search_hint" />
+	s.sort = controls.NewSegmented(func(i int) { s.query.Sort = store.SortOrder(i) }, store.SortKeys...)
+	s.list = <lazylist count={func() int { return len(s.results) + 2 }} key={s.key} item={s.row} style={{Gap: 10, ScrollBar: giode.ScrollBar{HiddenMaxWidth: 600}}} version={s.version} />
+	return s
+}
+
+// Apply replaces the filters with q and scrolls to the top.
+func (s *Screen) Apply(q store.Query) {
+	s.query = q
+	s.search.Field.SetText(q.Text)
+	s.sort.SetSelected(int(q.Sort))
+	s.list.ScrollToKey(headerKey, giode.LazyAlignStart)
+}
+
+// View lays the screen out.
+func (s *Screen) View() giode.Element {
+	s.query.Text = s.search.Text()
+	cat := s.env.Store.Catalog.Get()
+	if s.ranOn != cat || s.ranFor != s.query {
+		s.results = s.query.Run(cat)
+		s.ranOn, s.ranFor = cat, s.query
+	}
+	return <box style={{Width: "fill", Height: "fill", Justify: "center"}}>
+		       <box style={{Width: "fill", Height: "fill", MaxWidth: components.MaxContentWidth}}>
+			       {s.list}
+		       </box>
+	       </box>
+}

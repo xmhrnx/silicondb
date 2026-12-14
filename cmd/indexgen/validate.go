@@ -1,18 +1,15 @@
 package main
 
 import (
-	"bytes"
 	"encoding/json"
 	"fmt"
 	"regexp"
+	"time"
 
 	"github.com/mehran9675/silicondb/internal/model"
 )
 
-var (
-	idPattern   = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9.]+)*$`)
-	datePattern = regexp.MustCompile(`^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$`)
-)
+var idPattern = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9.]+)*$`)
 
 type report struct {
 	errors, warnings []string
@@ -49,9 +46,7 @@ type rawShard struct {
 // validateShard checks one shard file and returns its chip count.
 func validateShard(rel string, b []byte, maker, cat string, schema *model.Schema, ids map[string]string, rep *report) int {
 	var s rawShard
-	d := json.NewDecoder(bytes.NewReader(b))
-	d.DisallowUnknownFields()
-	if err := d.Decode(&s); err != nil {
+	if err := strictDecode(b, &s); err != nil {
 		rep.errorf("%s: %v", rel, err)
 		return 0
 	}
@@ -87,7 +82,7 @@ func validateShard(rel string, b []byte, maker, cat string, schema *model.Schema
 		if m, ok := c.Specs["market"]; ok && !validMarket(m) {
 			rep.errorf("%s: market %s isn't one of the segments in data/README.md", where, m)
 		}
-		if !datePattern.MatchString(c.Released) {
+		if !validDate(c.Released) {
 			rep.errorf("%s: released %q isn't YYYY, YYYY-MM or YYYY-MM-DD", where, c.Released)
 		}
 		for _, k := range c.NA {
@@ -103,11 +98,21 @@ func validateShard(rel string, b []byte, maker, cat string, schema *model.Schema
 				rep.warnf("%s: spec %q isn't in schema.json", where, k)
 			}
 			if !validValue(v) {
-				rep.errorf("%s: spec %q must be a number, string or array of strings", where, k)
+				rep.errorf("%s: spec %q must be a number, boolean, string or array of strings", where, k)
 			}
 		}
 	}
 	return len(s.Chips)
+}
+
+// validDate accepts the supported date precisions and checks leap years.
+func validDate(date string) bool {
+	switch len(date) {
+	case 4, 7, 10:
+		_, err := time.Parse(time.DateOnly[:len(date)], date)
+		return err == nil
+	}
+	return false
 }
 
 func validValue(raw json.RawMessage) bool {

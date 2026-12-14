@@ -25,7 +25,9 @@
         "bf16_tflops": 51.2,
         "int8_tops": 102.4,
         "tdp_w": 25,
-        "interface": "PCIe 4.0 x8"
+        "interface": "PCIe 4.0 x8",
+        "pcie_version": "4.0",
+        "pcie_lanes": 8
       },
       "na": [
         "codename",
@@ -62,7 +64,9 @@
         "bf16_tflops": 177,
         "int8_tops": 354,
         "tdp_w": 90,
-        "interface": "PCIe 5.0 x8"
+        "interface": "PCIe 5.0 x8",
+        "pcie_version": "5.0",
+        "pcie_lanes": 8
       },
       "na": [
         "transistors",

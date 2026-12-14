@@ -1,0 +1,42 @@
+package compare
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+func (s *Screen) headerRow(cat *model.Catalog, chips []*model.Chip) giode.Element {
+	cells := []giode.Element{<box style={{Width: labelWidth}} />}
+	for _, c := range chips {
+		cat := cat.Schema.Category(c.Category)
+		id := c.ID
+		remove := giode.Keyed("compare-remove", id, func() *giode.PressableElement {
+			return <pressable content={func(p giode.PressState) giode.Element {
+				       return <box style={{Padding: 4}}>
+					              <theme.Icon name="close" size={16} color={theme.Muted} />
+				              </box>
+			       }} label={tr.T("common.remove")} onClick={func(giode.ClickEvent) { s.env.Store.ToggleCompare(id) }} />
+		})
+		open := giode.Keyed("compare-open", c, func() *giode.PressableElement {
+			return <pressable content={func(p giode.PressState) giode.Element {
+				       return <text style={theme.Strong().With(giode.Styles{MaxLines: 2, TextOverflow: giode.TextOverflowEllipsis})}>{c.Name}</text>
+			       }} label={c.Name} onClick={func(giode.ClickEvent) { s.env.Routes.OpenChip(id) }} />
+		})
+		cells = append(cells, <box style={{Width: cellWidth, Padding: giode.Inset{Right: 8}}}>
+			                      <components.Card st={giode.Styles{Gap: 10, Padding: giode.UniformInset(12), BorderRadius: 16}}>
+				                      <row style={{Width: "fill", Justify: "space-between", Align: "start", Wrap: "nowrap"}}>
+					                      <components.IconBadge icon={cat.Icon} color={cat.Color} size={34} />
+					                      {remove}
+				                      </row>
+				                      {open}
+			                      </components.Card>
+		                      </box>)
+	}
+	return <row style={{Wrap: "nowrap", Padding: giode.Inset{Bottom: 6}}}>
+		       {...cells}
+	       </row>
+}

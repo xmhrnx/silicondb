@@ -1,0 +1,40 @@
+// Package licenses shows the open-source licenses of the code the app is
+// built from.
+package licenses
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/assets"
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/mehran9675/silicondb/internal/ui/components/controls"
+	"github.com/mehran9675/silicondb/internal/ui/components/navigation"
+	"github.com/mehran9675/silicondb/internal/ui/env"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// Screen lists the licenses.
+type Screen struct {
+	back *controls.RoundButton
+	list giode.Element
+}
+
+// New returns the licenses screen.
+func New(e *env.Env) *Screen {
+	return &Screen{
+		back: <controls.NewRoundButton icon="chevron-left" label={tr.T("common.back")} onClick={e.Routes.Back} />,
+		list: <licensesview data={assets.Licenses} />,
+	}
+}
+
+// View lays the screen out.
+func (s *Screen) View() giode.Element {
+	return <box style={{Width: "fill", Height: "fill", Justify: "center"}}>
+		       <stack style={{Width: "fill", Height: "fill", MaxWidth: components.MaxContentWidth, Padding: "0 20"}}>
+			       <navigation.AppBar leading={s.back} title={tr.T("settings.licenses")} subtitle="" />
+			       <box style={{Width: "fill", FlexGrow: 1}}>
+				       {s.list}
+			       </box>
+		       </stack>
+	       </box>
+}

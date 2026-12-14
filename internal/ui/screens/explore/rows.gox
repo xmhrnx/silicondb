@@ -1,0 +1,61 @@
+package explore
+
+import (
+	"github.com/xmhrnx/giode/v2"
+	"github.com/xmhrnx/giode/v2/ui/i18n"
+
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/store"
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// rowVersion changes when a row's drawing would; rows replay their last
+// drawing otherwise.
+type rowVersion struct {
+	query  store.Query
+	chip   *model.Chip
+	n      int
+	locale uint64
+}
+
+func (s *Screen) version(i int) any {
+	switch {
+	case i == 0:
+		return rowVersion{query: s.query, n: len(s.results), locale: i18n.Version()}
+	case i > len(s.results):
+		return rowVersion{n: len(s.results), locale: i18n.Version()}
+	}
+	return rowVersion{chip: s.results[i-1], locale: i18n.Version()}
+}
+
+func (s *Screen) key(i int) any {
+	switch {
+	case i == 0:
+		return headerKey
+	case i > len(s.results):
+		return "explore-footer"
+	}
+	return s.results[i-1]
+}
+
+func (s *Screen) row(i int) giode.Element {
+	pad := func(el giode.Element) giode.Element {
+		return <box style={{Width: "fill", Padding: "0 20"}}>
+			       {el}
+		       </box>
+	}
+	cat := s.env.Store.Catalog.Get()
+	switch {
+	case i == 0:
+		return pad(s.header(cat))
+	case i > len(s.results):
+		if len(s.results) == 0 {
+			return pad(<components.EmptyState icon="search" title={tr.T("explore.empty.title")} message={tr.T("explore.empty.message")} action={nil} />)
+		}
+		return <box style={{Height: 24}} />
+	}
+	chip := s.results[i-1]
+	id := chip.ID
+	return pad(<components.ChipRow scope="explore" cat={cat} chip={chip} onClick={func() { s.env.Routes.OpenChip(id) }} />)
+}

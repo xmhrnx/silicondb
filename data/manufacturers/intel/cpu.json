@@ -3290,6 +3290,8 @@
         "fp64_tflops": 1.01,
         "tdp_w": 225,
         "interface": "PCIe 2.0 x16",
+        "pcie_version": "2.0",
+        "pcie_lanes": 16,
         "instruction_sets": [
           "IMCI (512-bit vector)"
         ]
@@ -6827,6 +6829,8 @@
         "memory_channels": 1,
         "tdp_w": 6,
         "interface": "PCIe 3.0 (9 lanes)",
+        "pcie_version": "3.0",
+        "pcie_lanes": 9,
         "instruction_sets": [
           "MMX",
           "SSE",
@@ -7119,6 +7123,7 @@
         "ecc_memory": false,
         "tdp_w": 15,
         "interface": "PCIe 3.0 (9 lanes)",
+        "pcie_version": "3.0",
         "pcie_lanes": 9,
         "instruction_sets": [
           "MMX",
@@ -10531,6 +10536,8 @@
         "memory_channels": 1,
         "tdp_w": 6,
         "interface": "PCIe 3.0 (9 lanes)",
+        "pcie_version": "3.0",
+        "pcie_lanes": 9,
         "instruction_sets": [
           "MMX",
           "SSE",

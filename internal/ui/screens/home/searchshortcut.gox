@@ -1,0 +1,29 @@
+package home
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// searchShortcut looks like a search field and opens Explore.
+func searchShortcut(onClick func()) *giode.PressableElement {
+	return <pressable content={func(s giode.PressState) giode.Element {
+		       bg := theme.Surface
+		       if s.Pressed {
+			       bg = theme.Pressed()
+		       }
+		       return <row style={{
+			              Width: "fill", Align: "center", Gap: 10, Wrap: "nowrap",
+			              Padding:      "15 16",
+			              Background:   bg,
+			              BorderRadius: 16,
+			              BorderWidth:  1,
+			              BorderColor:  theme.Border,
+		              }}>
+			              <theme.Icon name="search" size={18} color={theme.Muted} />
+			              <text style={theme.Body().With(giode.Styles{Color: theme.Muted})}>{tr.T("home.search_hint")}</text>
+		              </row>
+	       }} label={tr.T("common.search")} onClick={func(giode.ClickEvent) { onClick() }} />
+}

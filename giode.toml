@@ -1,5 +1,5 @@
 # giode.toml configures how the giode CLI builds this app.
-# Reference: https://github.com/xmhrnx/giode-cli#giodetoml
+# Reference: https://github.com/xmhrnx/giode/blob/main/docs/cli/config.md
 
 [app]
 name = "Silicon DB"
@@ -46,12 +46,11 @@ tracking = false
 # recent chips and the comparison stay on the device.
 
 # GitHub Actions: giode ci writes .github/workflows/release.yml from this.
-# After `giode ci -f`, redo two edits by hand in the workflow:
-#   - pin the CLI: giode-cli/cmd/giode@v0.1.35-alpha.1 (instead of @latest)
-#   - use go-version-file: go.mod (instead of go-version: stable)
+# Regenerate with giode ci -f -cli-version v2.0.23-alpha.1, then replace
+# go-version: stable with go-version-file: go.mod.
 [ci]
 trigger = "release"
-test = "go run ./cmd/indexgen -check && go test ./internal/model/... ./internal/data/... ./internal/format/... ./internal/store/..."
+test = "go run ./cmd/indexgen -check && giode fmt -check . && giode test ./..."
 
 [ci.setup]
 # GitHub's Ubuntu runners have the Android SDK but not bundletool, which

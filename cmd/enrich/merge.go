@@ -1,53 +1,13 @@
 package main
 
 import (
-	"fmt"
+	"math"
 	"sort"
+	"strconv"
 	"strings"
+
+	"github.com/mehran9675/silicondb/internal/model"
 )
-
-// schema describes how to lay out a shard: spec keys follow the order of
-// the fields in schema.json, benchmarks come last, and keys the schema
-// doesn't know keep their relative order at the end.
-type schema struct {
-	order   map[string]int
-	group   map[string]string
-	known   map[string]bool
-	naOrder map[string]int
-}
-
-func newSchema(doc *node) *schema {
-	s := &schema{order: map[string]int{}, group: map[string]string{}, known: map[string]bool{}, naOrder: map[string]int{}}
-	i := 0
-	for _, g := range doc.get("groups").arr {
-		id, _ := g.get("id").str()
-		for _, f := range g.get("fields").arr {
-			key, _ := f.get("key").str()
-			if key == "" {
-				continue
-			}
-			if _, ok := s.order[key]; !ok {
-				s.order[key] = i
-				s.group[key] = id
-			}
-			s.known[key] = true
-			i++
-		}
-	}
-	return s
-}
-
-// isBenchmark reports whether key holds a benchmark score, which the files
-// place after every other spec.
-func isBenchmark(key string) bool {
-	switch {
-	case len(key) > 10 && key[:10] == "geekbench6":
-		return true
-	case len(key) > 9 && key[:9] == "cinebench":
-		return true
-	}
-	return false
-}
 
 // mergeable decides whether a value pulled from a source may be stored.
 // The sources mix units and occasionally publish something odd, so only
@@ -56,7 +16,7 @@ func isBenchmark(key string) bool {
 func mergeable(key string, v any) bool {
 	switch v := v.(type) {
 	case float64:
-		if v <= 0 {
+		if v <= 0 || math.IsNaN(v) || math.IsInf(v, 0) {
 			return false
 		}
 		switch key {
@@ -88,7 +48,7 @@ func mergeable(key string, v any) bool {
 		}
 		// A bare number is never a name, a codename or an API list; it means
 		// the page had a stray link where the value should be.
-		if _, _, ok := parseNumber(s); ok && !strings.ContainsAny(s, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ") {
+		if _, err := strconv.ParseFloat(s, 64); err == nil && key != "pcie_version" {
 			return false
 		}
 		return true
@@ -123,33 +83,47 @@ func toNode(v any) *node {
 	return nil
 }
 
+// schema records the order in which fields appear in schema.json.
+type schema map[string]int
+
+func newSchema(doc *model.Schema) schema {
+	s := schema{}
+	for _, g := range doc.Groups {
+		for _, f := range g.Fields {
+			if _, ok := s[f.Key]; !ok {
+				s[f.Key] = len(s) + 1
+			}
+		}
+	}
+	return s
+}
+
 // sortSpecs reorders a chip's specs: schema keys in schema order, then
-// unknown keys in their current order, then benchmarks. The na list is
-// sorted so diffs stay small.
-func (s *schema) sortSpecs(specs *node) {
+// unknown keys in their current order, then benchmarks.
+func (s schema) sortSpecs(specs *node) {
 	if specs == nil || specs.kind != 'o' {
 		return
 	}
 	var known, unknown, bench []field
 	for _, f := range specs.obj {
 		switch {
-		case isBenchmark(f.key):
+		case strings.HasPrefix(f.key, "geekbench6_") || strings.HasPrefix(f.key, "cinebench_"):
 			bench = append(bench, f)
-		case s.known[f.key]:
+		case s[f.key] != 0:
 			known = append(known, f)
 		default:
 			unknown = append(unknown, f)
 		}
 	}
 	sort.SliceStable(known, func(i, j int) bool {
-		return s.order[known[i].key] < s.order[known[j].key]
+		return s[known[i].key] < s[known[j].key]
 	})
 	specs.obj = append(append(known, unknown...), bench...)
 }
 
 // mergeSpecs writes the source values into the chip that aren't already
 // there, and removes them from the na list. It returns the keys added.
-func mergeSpecs(specs *node, na *node, vals map[string]any, allow map[string]bool) []string {
+func mergeSpecs(specs *node, na *node, vals map[string]any) []string {
 	var added []string
 	keys := make([]string, 0, len(vals))
 	for k := range vals {
@@ -158,9 +132,6 @@ func mergeSpecs(specs *node, na *node, vals map[string]any, allow map[string]boo
 	sort.Strings(keys)
 	for _, k := range keys {
 		v := vals[k]
-		if allow != nil && !allow[k] {
-			continue
-		}
 		if specs.get(k) != nil {
 			continue
 		}
@@ -178,63 +149,4 @@ func mergeSpecs(specs *node, na *node, vals map[string]any, allow map[string]boo
 		added = append(added, k)
 	}
 	return added
-}
-
-// allowedKeys limits which source values a category accepts, so a CPU page
-// can't add graphics-card fields and the reverse.
-func allowedKeys(category, source string) map[string]bool {
-	cpuCommon := []string{
-		"model_number", "isa", "codename", "peak_temperature_c", "unlocked_multiplier",
-		"process_nm", "transistors", "die_size_mm2", "tdp_w", "socket",
-		"base_clock_mhz", "boost_clock_mhz", "l1_cache_kb", "l2_cache_kb", "l3_cache_kb",
-		"gpu", "gpu_clock_mhz", "gpu_boost_clock_mhz", "shading_units", "execution_units",
-		"tmus", "rops",
-		"max_memory_mb", "memory_channels", "memory_bandwidth_gbs", "memory_type",
-		"memory_speed_mts", "ecc_memory", "pcie_version", "pcie_lanes", "instruction_sets",
-		"geekbench6_single", "geekbench6_multi", "geekbench6_opencl",
-		"cinebench_2024_single", "cinebench_2024_multi",
-	}
-	gpuKeys := []string{
-		"microarchitecture", "codename", "launch_price_usd",
-		"gpu_clock_mhz", "gpu_boost_clock_mhz", "shading_units", "tmus", "rops",
-		"compute_units", "tensor_cores", "rt_cores", "l1_cache_kb", "l2_cache_kb",
-		"pixel_rate_gpixels", "texture_rate_gtexels", "fp32_tflops",
-		"interface", "tdp_w", "process_nm", "foundry", "die_size_mm2", "transistors",
-		"memory_type", "memory_size_mb", "memory_clock_mhz", "memory_speed_mts",
-		"memory_bus_bits", "memory_bandwidth_gbs", "ecc_memory", "graphics_api",
-	}
-	socKeys := []string{
-		"isa", "model_number", "market", "cores", "performance_cores", "efficiency_cores",
-		"core_config", "boost_clock_mhz", "l1_cache_kb", "l2_cache_kb", "l3_cache_kb",
-		"process_nm", "transistors", "tdp_w", "foundry",
-		"gpu", "gpu_cores", "shading_units", "compute_units", "execution_units",
-		"gpu_clock_mhz", "gpu_architecture", "fp32_tflops", "graphics_api",
-		"memory_type", "memory_speed_mts", "memory_bandwidth_gbs", "max_memory_mb",
-		"memory_channels", "memory_bus_bits", "modem", "connectivity",
-		"geekbench6_single", "geekbench6_multi",
-	}
-	var keys []string
-	switch {
-	case source == "nanoreview" && category == "gpu":
-		keys = gpuKeys
-	case source == "nanoreview" && category == "soc":
-		keys = socKeys
-	case source == "nanoreview":
-		keys = cpuCommon
-	}
-	if keys == nil {
-		return nil
-	}
-	m := make(map[string]bool, len(keys))
-	for _, k := range keys {
-		m[k] = true
-	}
-	return m
-}
-
-func (s *schema) describe(key string) string {
-	if g, ok := s.group[key]; ok {
-		return fmt.Sprintf("%s (%s)", key, g)
-	}
-	return key
 }

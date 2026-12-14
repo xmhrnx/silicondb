@@ -30,7 +30,9 @@
         "memory_bandwidth_gbs": 448.0,
         "fp32_tflops": 15.2,
         "tdp_w": 250,
-        "interface": "PCIe 5.0 x16"
+        "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16
       },
       "na": [
         "launch_price_usd",
@@ -80,7 +82,9 @@
         "memory_bandwidth_gbs": 448.0,
         "fp32_tflops": 14.4,
         "tdp_w": 255,
-        "interface": "PCIe 5.0 x16"
+        "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16
       },
       "na": [
         "launch_price_usd",
@@ -124,7 +128,9 @@
         "bf16_tflops": 100.0,
         "int8_tops": 200.0,
         "tdp_w": 450,
-        "interface": "PCIe 5.0 x16"
+        "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16
       },
       "na": [
         "launch_price_usd",

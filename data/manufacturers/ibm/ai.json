@@ -90,7 +90,9 @@
         "memory_size_mb": 131072,
         "int8_tops": 300,
         "tdp_w": 75,
-        "interface": "PCIe 5.0 x16"
+        "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16
       },
       "na": [
         "die_size_mm2",

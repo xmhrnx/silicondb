@@ -1,0 +1,24 @@
+package specs
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+)
+
+// BenchmarkBar shows a benchmark score with a bar scaled to the best
+// score in the database.
+func BenchmarkBar(label, score string, fraction float32, color string) giode.Element {
+	if fraction < 0.02 {
+		fraction = 0.02
+	}
+	return <stack style={{Width: "fill", Gap: 7, Padding: "9 0"}}>
+		       <row style={{Width: "fill", Justify: "space-between", Align: "center", Wrap: "nowrap", Gap: 12}}>
+			       <box style={{FlexGrow: 1}}>
+				       <text style={{FontFamily: theme.Family, FontSize: 14, Color: theme.Muted}}>{label}</text>
+			       </box>
+			       <text style={{FontFamily: theme.Family, FontSize: 14, FontWeight: "bold", Color: theme.Text}}>{score}</text>
+		       </row>
+		       <progress value={fraction} style={{Height: 8, Color: color, Background: theme.Faint()}} />
+	       </stack>
+}

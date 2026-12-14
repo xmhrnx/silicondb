@@ -1,0 +1,40 @@
+package components
+
+import (
+	"strconv"
+
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+)
+
+// listRow is the card shared by the drill-down rows: content, then a
+// chevron, shaded while pressed.
+func listRow(s giode.PressState, children ...giode.Element) giode.Element {
+	bg := theme.Surface
+	if s.Pressed {
+		bg = theme.Pressed()
+	} else if s.Hovered {
+		bg = theme.Raised()
+	}
+	children = append(children, <theme.Icon name="chevron-right" size={18} color={theme.Muted} />)
+	return <row style={{
+		       Width: "fill", Align: "center", Gap: 14, Wrap: "nowrap",
+		       Padding:      "14 14",
+		       Background:   bg,
+		       BorderRadius: 18,
+		       BorderWidth:  1,
+		       BorderColor:  theme.Border,
+	       }}>
+		       {...children}
+	       </row>
+}
+
+// countPill shows a number of chips on a raised pill.
+func countPill(n int) giode.Element {
+	return <box style={{
+		       Padding: "4 10", Background: theme.Raised(), BorderRadius: theme.RadiusPill,
+	       }}>
+		       <text style={{FontFamily: theme.Family, FontSize: 12.5, FontWeight: "semibold", Color: theme.Text}}>{strconv.Itoa(n)}</text>
+	       </box>
+}

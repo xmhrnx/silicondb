@@ -1,0 +1,33 @@
+package home
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/mehran9675/silicondb/internal/ui/env"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// categories is the grid of chip categories with their counts.
+func categories(e *env.Env, cat *model.Catalog) giode.Element {
+	counts := cat.CountByCategory()
+	var tiles []giode.Element
+	for _, c := range cat.Schema.Categories {
+		if counts[c.ID] == 0 {
+			continue
+		}
+		id := c.ID
+		tiles = append(tiles, <components.CategoryTile c={c} count={counts[c.ID]} onClick={func() { e.Routes.OpenCategory(id) }} />)
+	}
+	cols := 2
+	if !giode.Compact() {
+		cols = 4
+	}
+	return <stack style={{Width: "fill", Gap: 10}}>
+		       <components.SectionHeader title={tr.T("home.categories")} trailing={nil} />
+		       <components.Grid cols={cols} gap={12}>
+			       {...tiles}
+		       </components.Grid>
+	       </stack>
+}

@@ -1,0 +1,32 @@
+package makers
+
+import (
+	"sort"
+	"strings"
+
+	"github.com/mehran9675/silicondb/internal/model"
+)
+
+// filtered applies the search text and the order.
+func filtered(f filter) []*model.Manufacturer {
+	var out []*model.Manufacturer
+	for _, m := range f.cat.Manufacturers {
+		if f.text == "" || strings.Contains(strings.ToLower(m.Name+" "+m.Country), f.text) {
+			out = append(out, m)
+		}
+	}
+	switch f.order {
+	case 1:
+		sort.SliceStable(out, func(i, j int) bool { return len(f.cat.ChipsBy(out[i].ID)) > len(f.cat.ChipsBy(out[j].ID)) })
+	case 2:
+		sort.SliceStable(out, func(i, j int) bool { return founded(out[i]) < founded(out[j]) })
+	}
+	return out
+}
+
+func founded(m *model.Manufacturer) int {
+	if m.Founded == 0 {
+		return 1 << 30
+	}
+	return m.Founded
+}

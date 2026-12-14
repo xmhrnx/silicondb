@@ -424,6 +424,8 @@
         "memory_speed_mts": 3200,
         "memory_channels": 4,
         "interface": "PCIe 4.0 (64 lanes)",
+        "pcie_version": "4.0",
+        "pcie_lanes": 64,
         "instruction_sets": [
           "LSX (128-bit)",
           "LASX (256-bit)"

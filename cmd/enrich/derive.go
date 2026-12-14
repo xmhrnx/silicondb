@@ -1,9 +1,8 @@
 package main
 
 import (
-	"fmt"
 	"regexp"
-	"strings"
+	"strconv"
 )
 
 // derived fills specs that follow from values the file already records, so
@@ -12,11 +11,25 @@ import (
 // "LPDDR5X-8533", "DDR5-5600 / DDR4-3200").
 var memoryRating = regexp.MustCompile(`(?:DDR|LPDDR|GDDR|HBM)[A-Za-z0-9]*\s*-\s*(\d{3,5})|(\d{4,5})\s*MT/s`)
 
+// Accept only a single explicit PCIe link. Mixed-generation interfaces
+// cannot be represented by one version and lane count.
+var pcieLink = regexp.MustCompile(`^PCIe ([1-9][0-9]*\.[0-9]+)(?: x([1-9][0-9]*)| \(([1-9][0-9]*) lanes\))?$`)
+
 // derive returns values implied by the chip's own existing specs.
 func derive(specs *node) map[string]any {
 	out := map[string]any{}
 	if specs == nil {
 		return out
+	}
+	if link, ok := specs.get("interface").str(); ok {
+		if m := pcieLink.FindStringSubmatch(link); m != nil {
+			if specs.get("pcie_version") == nil {
+				out["pcie_version"] = m[1]
+			}
+			if lanes, err := strconv.Atoi(m[2] + m[3]); err == nil && specs.get("pcie_lanes") == nil {
+				out["pcie_lanes"] = float64(lanes)
+			}
+		}
 	}
 	if specs.get("memory_speed_mts") == nil {
 		if mt, ok := specs.get("memory_type").str(); ok {
@@ -38,8 +51,8 @@ func topRating(s string) (float64, bool) {
 		if raw == "" {
 			raw = m[2]
 		}
-		v, _, ok := parseNumber(raw)
-		if !ok || v < 100 || v > 20000 {
+		v, err := strconv.ParseFloat(raw, 64)
+		if err != nil || v < 100 || v > 20000 {
 			continue
 		}
 		if v > best {
@@ -47,26 +60,4 @@ func topRating(s string) (float64, bool) {
 		}
 	}
 	return best, found
-}
-
-// deriveAll merges values implied by the chip's own specs and reports the
-// keys it added. It needs no download, so it runs even for chips whose
-// sources have no page.
-func (e *enricher) deriveAll(t *target) []string {
-	vals := derive(t.specs)
-	if len(vals) == 0 {
-		return nil
-	}
-	added := mergeSpecs(t.specs, t.na, vals, nil)
-	if len(added) == 0 {
-		return nil
-	}
-	e.changed++
-	for _, k := range added {
-		e.adds[k]++
-	}
-	if e.verbose {
-		fmt.Printf("%s: %s (derived)\n", t.id, strings.Join(added, ", "))
-	}
-	return added
 }

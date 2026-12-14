@@ -1,0 +1,50 @@
+package components
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+)
+
+// HeroStat is a figure on the hero card.
+type HeroStat struct {
+	Value, Label string
+}
+
+// HeroCard is the gradient banner at the top of the home screen.
+func HeroCard(title, tagline string, stats []HeroStat) giode.Element {
+	cells := make([]giode.Element, len(stats))
+	for i, s := range stats {
+		cells[i] = <stack style={{Gap: 2}}>
+			           <text style={{FontFamily: theme.Family, FontSize: 22, FontWeight: "bold", Color: "#FFFFFF"}}>{s.Value}</text>
+			           <text style={{FontFamily: theme.Family, FontSize: 12, FontWeight: "medium", Color: "#E9E3FF"}}>{s.Label}</text>
+		           </stack>
+	}
+	return <box style={{
+		       FlexDirection:      "column",
+		       Width:              "fill",
+		       Gap:                18,
+		       Padding:            22,
+		       BorderRadius:       26,
+		       Background:         "#7C3AED",
+		       BackgroundGradient: theme.BrandGradient(125),
+		       BoxShadow:          giode.BoxShadow{Y: 12, Blur: 32, Color: "#7C3AED40"},
+		       Overflow:           "hidden",
+	       }}>
+		       <row style={{Gap: 12, Align: "center", Wrap: "nowrap"}}>
+			       <box style={{
+				       Width: 44, Height: 44, Align: "center", Justify: "center",
+				       Background: giode.Mix("#FFFFFF", "#7C3AED", 0.22), BorderRadius: 14,
+			       }}>
+				       <theme.Icon name="cpu" size={24} color="#FFFFFF" />
+			       </box>
+			       <stack style={{Gap: 2}}>
+				       <text style={{FontFamily: theme.Family, FontSize: 26, FontWeight: "bold", Color: "#FFFFFF"}}>{title}</text>
+				       <text style={{FontFamily: theme.Family, FontSize: 13, Color: "#EDE9FE"}}>{tagline}</text>
+			       </stack>
+		       </row>
+		       <row style={{Width: "fill", Justify: "space-between", Wrap: "nowrap"}}>
+			       {...cells}
+		       </row>
+	       </box>
+}

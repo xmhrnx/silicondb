@@ -32,6 +32,7 @@
         "memory_channels": 8,
         "tdp_w": 125,
         "interface": "PCIe 3.0 (42 lanes)",
+        "pcie_version": "3.0",
         "pcie_lanes": 42,
         "instruction_sets": [
           "NEON",
@@ -248,6 +249,7 @@
         "memory_channels": 8,
         "tdp_w": 400,
         "interface": "PCIe 5.0 (128 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 128,
         "instruction_sets": [
           "NEON",
@@ -299,6 +301,7 @@
         "memory_channels": 12,
         "tdp_w": 348,
         "interface": "PCIe 5.0 (96 lanes)",
+        "pcie_version": "5.0",
         "pcie_lanes": 96,
         "instruction_sets": [
           "NEON",

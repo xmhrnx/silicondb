@@ -24,6 +24,7 @@
         "memory_type": "DDR5-4800 / DDR4-3200",
         "memory_speed_mts": 4800,
         "interface": "PCIe 4.0 (24 lanes)",
+        "pcie_version": "4.0",
         "pcie_lanes": 24,
         "instruction_sets": [
           "SSE4.2",

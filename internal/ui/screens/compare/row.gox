@@ -1,0 +1,36 @@
+package compare
+
+import (
+	"github.com/xmhrnx/giode/v2"
+	"github.com/xmhrnx/giode/v2/ui/styles/properties"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+)
+
+// comparisonRow draws a label and one cell per chip; the cell at best is
+// highlighted.
+func comparisonRow(label string, vals []string, best int) giode.Element {
+	cells := []giode.Element{<box style={{Width: labelWidth, Padding: giode.Inset{Right: 8}}}>
+		                         <text style={{FontFamily: theme.Family, FontSize: 13, Color: theme.Muted}}>{label}</text>
+	                         </box>}
+	for i, v := range vals {
+		st := giode.Styles{FontFamily: theme.Family, FontSize: 13.5, FontWeight: "medium", Color: theme.Text}
+		box := giode.Styles{Width: properties.Width(cellWidth - 8), Padding: giode.SymmetricInset(8, 4), BorderRadius: 8}
+		if i == best {
+			st.Color = theme.Primary
+			st.FontWeight = "bold"
+			box.Background = theme.Tint(theme.Primary, 0.12)
+		}
+		cells = append(cells, <box style={{Width: cellWidth, Padding: giode.Inset{Right: 8}}}>
+			                      <box style={box}>
+				                      <text style={st}>{v}</text>
+			                      </box>
+		                      </box>)
+	}
+	return <stack>
+		       <row style={{Wrap: "nowrap", Align: "center", Padding: "6 0"}}>
+			       {...cells}
+		       </row>
+		       <box style={{Width: properties.Width(labelWidth + cellWidth*(len(vals))), Height: 1, Background: theme.Border}} />
+	       </stack>
+}

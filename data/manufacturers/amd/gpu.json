@@ -36,7 +36,9 @@
         "memory_bandwidth_gbs": 105.6,
         "fp32_tflops": 0.475,
         "tdp_w": 215,
-        "interface": "PCIe 1.0 x16"
+        "interface": "PCIe 1.0 x16",
+        "pcie_version": "1.0",
+        "pcie_lanes": 16
       },
       "na": [
         "tensor_cores",
@@ -81,7 +83,9 @@
         "fp64_tflops": 0.099,
         "fp32_tflops": 0.496,
         "tdp_w": 106,
-        "interface": "PCIe 2.0 x16"
+        "interface": "PCIe 2.0 x16",
+        "pcie_version": "2.0",
+        "pcie_lanes": 16
       },
       "na": [
         "tensor_cores",
@@ -125,7 +129,9 @@
         "fp64_tflops": 0.2,
         "fp32_tflops": 1.0,
         "tdp_w": 110,
-        "interface": "PCIe 2.0 x16"
+        "interface": "PCIe 2.0 x16",
+        "pcie_version": "2.0",
+        "pcie_lanes": 16
       },
       "na": [
         "tensor_cores",
@@ -169,7 +175,9 @@
         "fp64_tflops": 0.24,
         "fp32_tflops": 1.2,
         "tdp_w": 150,
-        "interface": "PCIe 2.0 x16"
+        "interface": "PCIe 2.0 x16",
+        "pcie_version": "2.0",
+        "pcie_lanes": 16
       },
       "na": [
         "tensor_cores",
@@ -213,7 +221,9 @@
         "fp64_tflops": 0.544,
         "fp32_tflops": 2.72,
         "tdp_w": 188,
-        "interface": "PCIe 2.1 x16"
+        "interface": "PCIe 2.1 x16",
+        "pcie_version": "2.1",
+        "pcie_lanes": 16
       },
       "na": [
         "tensor_cores",
@@ -256,7 +266,9 @@
         "memory_bandwidth_gbs": 76.8,
         "fp32_tflops": 1.36,
         "tdp_w": 108,
-        "interface": "PCIe 2.1 x16"
+        "interface": "PCIe 2.1 x16",
+        "pcie_version": "2.1",
+        "pcie_lanes": 16
       },
       "na": [
         "tensor_cores",
@@ -300,7 +312,9 @@
         "memory_bandwidth_gbs": 134.4,
         "fp32_tflops": 2.016,
         "tdp_w": 151,
-        "interface": "PCIe 2.1 x16"
+        "interface": "PCIe 2.1 x16",
+        "pcie_version": "2.1",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -349,7 +363,9 @@
         "fp64_tflops": 0.676,
         "fp32_tflops": 2.703,
         "tdp_w": 250,
-        "interface": "PCIe 2.1 x16"
+        "interface": "PCIe 2.1 x16",
+        "pcie_version": "2.1",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -399,7 +415,9 @@
         "fp32_tflops": 3.789,
         "fp16_tflops": 3.789,
         "tdp_w": 250,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -448,7 +466,9 @@
         "fp32_tflops": 1.761,
         "fp16_tflops": 1.761,
         "tdp_w": 130,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -498,7 +518,9 @@
         "fp32_tflops": 4.096,
         "fp16_tflops": 4.096,
         "tdp_w": 250,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -546,7 +568,9 @@
         "fp32_tflops": 5.632,
         "fp16_tflops": 5.632,
         "tdp_w": 290,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -595,7 +619,9 @@
         "fp32_tflops": 5.914,
         "fp16_tflops": 5.914,
         "tdp_w": 275,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -644,7 +670,9 @@
         "fp32_tflops": 8.602,
         "fp16_tflops": 8.602,
         "tdp_w": 275,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -694,7 +722,9 @@
         "fp32_tflops": 5.834,
         "fp16_tflops": 5.834,
         "tdp_w": 150,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -746,7 +776,9 @@
         "fp32_tflops": 6.175,
         "fp16_tflops": 6.175,
         "tdp_w": 185,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "cinebench_2024_gpu",
@@ -795,7 +827,9 @@
         "fp32_tflops": 12.66,
         "fp16_tflops": 25.3,
         "tdp_w": 295,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -844,7 +878,9 @@
         "fp32_tflops": 10.54,
         "fp16_tflops": 21.1,
         "tdp_w": 210,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -893,7 +929,9 @@
         "fp32_tflops": 13.44,
         "fp16_tflops": 26.88,
         "tdp_w": 300,
-        "interface": "PCIe 3.0 x16"
+        "interface": "PCIe 3.0 x16",
+        "pcie_version": "3.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -944,7 +982,9 @@
         "fp32_tflops": 9.754,
         "fp16_tflops": 19.51,
         "tdp_w": 225,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "cinebench_2024_gpu",
@@ -995,7 +1035,9 @@
         "fp32_tflops": 5.196,
         "fp16_tflops": 10.39,
         "tdp_w": 130,
-        "interface": "PCIe 4.0 x8"
+        "interface": "PCIe 4.0 x8",
+        "pcie_version": "4.0",
+        "pcie_lanes": 8
       },
       "na": [
         "cinebench_2024_gpu",
@@ -1050,6 +1092,8 @@
         "fp16_tflops": 41.47,
         "tdp_w": 300,
         "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16,
         "geekbench6_opencl": 133000,
         "geekbench6_vulkan": 152000
       },
@@ -1102,7 +1146,9 @@
         "fp32_tflops": 23.04,
         "fp16_tflops": 46.08,
         "tdp_w": 300,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "cinebench_2024_gpu",
@@ -1156,6 +1202,8 @@
         "fp16_tflops": 26.43,
         "tdp_w": 230,
         "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16,
         "geekbench6_vulkan": 115600
       },
       "na": [
@@ -1208,7 +1256,9 @@
         "fp32_tflops": 8.93,
         "fp16_tflops": 17.86,
         "tdp_w": 132,
-        "interface": "PCIe 4.0 x8"
+        "interface": "PCIe 4.0 x8",
+        "pcie_version": "4.0",
+        "pcie_lanes": 8
       },
       "na": [
         "cinebench_2024_gpu",
@@ -1263,6 +1313,8 @@
         "fp16_tflops": 122.8,
         "tdp_w": 355,
         "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16,
         "geekbench6_opencl": 212081,
         "geekbench6_vulkan": 235279
       },
@@ -1316,6 +1368,8 @@
         "fp16_tflops": 103.2,
         "tdp_w": 315,
         "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16,
         "geekbench6_opencl": 186399,
         "geekbench6_vulkan": 206494
       },
@@ -1365,7 +1419,9 @@
         "fp32_tflops": 61.32,
         "fp16_tflops": 122.64,
         "tdp_w": 295,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -1415,7 +1471,9 @@
         "fp32_tflops": 45.16,
         "fp16_tflops": 90.32,
         "tdp_w": 260,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -1468,7 +1526,9 @@
         "fp32_tflops": 21.75,
         "fp16_tflops": 43.5,
         "tdp_w": 165,
-        "interface": "PCIe 4.0 x8"
+        "interface": "PCIe 4.0 x8",
+        "pcie_version": "4.0",
+        "pcie_lanes": 8
       },
       "na": [
         "cinebench_2024_gpu",
@@ -1521,7 +1581,9 @@
         "fp32_tflops": 45.98,
         "fp16_tflops": 91.96,
         "tdp_w": 260,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "cinebench_2024_gpu",
@@ -1575,6 +1637,8 @@
         "fp16_tflops": 74.65,
         "tdp_w": 263,
         "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16,
         "geekbench6_opencl": 132588,
         "geekbench6_vulkan": 146797
       },
@@ -1628,6 +1692,8 @@
         "fp16_tflops": 70.34,
         "tdp_w": 245,
         "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16,
         "geekbench6_opencl": 122276,
         "geekbench6_vulkan": 141288
       },
@@ -1677,7 +1743,9 @@
         "fp32_tflops": 31.95,
         "fp16_tflops": 63.9,
         "tdp_w": 190,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",
@@ -1731,6 +1799,8 @@
         "fp16_tflops": 45.14,
         "tdp_w": 190,
         "interface": "PCIe 4.0 x8",
+        "pcie_version": "4.0",
+        "pcie_lanes": 8,
         "geekbench6_opencl": 83313,
         "geekbench6_vulkan": 99223
       },
@@ -1784,6 +1854,8 @@
         "fp16_tflops": 97.32,
         "tdp_w": 304,
         "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16,
         "geekbench6_opencl": 158990,
         "geekbench6_vulkan": 181320
       },
@@ -1837,6 +1909,8 @@
         "fp16_tflops": 72.26,
         "tdp_w": 220,
         "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16,
         "geekbench6_opencl": 134163,
         "geekbench6_vulkan": 164347
       },
@@ -1889,7 +1963,9 @@
         "fp32_tflops": 34.28,
         "fp16_tflops": 68.56,
         "tdp_w": 220,
-        "interface": "PCIe 5.0 x16"
+        "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16
       },
       "na": [
         "cinebench_2024_gpu",
@@ -1943,6 +2019,8 @@
         "fp16_tflops": 51.28,
         "tdp_w": 160,
         "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16,
         "geekbench6_opencl": 109315,
         "geekbench6_vulkan": 124251
       },
@@ -1992,7 +2070,9 @@
         "fp32_tflops": 47.84,
         "fp16_tflops": 95.68,
         "tdp_w": 300,
-        "interface": "PCIe 5.0 x16"
+        "interface": "PCIe 5.0 x16",
+        "pcie_version": "5.0",
+        "pcie_lanes": 16
       },
       "na": [
         "geekbench6_opencl",

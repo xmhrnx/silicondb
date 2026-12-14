@@ -22,7 +22,9 @@
         "fp16_tflops": 188,
         "int8_tops": 750,
         "tdp_w": 300,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "cores",

@@ -3,7 +3,7 @@ package format
 import (
 	"testing"
 
-	"github.com/xmhrnx/giode/i18n"
+	"github.com/xmhrnx/giode/v2/ui/i18n"
 
 	"github.com/mehran9675/silicondb/internal/model"
 )

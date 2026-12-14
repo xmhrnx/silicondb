@@ -1,0 +1,33 @@
+package specs
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+)
+
+// SpecRow is one label and value line of a spec section. last omits the
+// divider below it.
+func SpecRow(label, value string, last bool) giode.Element {
+	row := <row style={{
+		       Width: "fill", Gap: 16, Justify: "space-between", Align: "start", Wrap: "nowrap",
+		       Padding: "11 0",
+	       }}>
+		       <box style={{MaxWidth: 170, FlexGrow: 0}}>
+			       <text style={{FontFamily: theme.Family, FontSize: 14, Color: theme.Muted}}>{label}</text>
+		       </box>
+		       <box style={{FlexGrow: 1, Justify: "end"}}>
+			       <text style={{
+				       FontFamily: theme.Family, FontSize: 14, FontWeight: "medium", Color: theme.Text,
+				       TextAlign: giode.TextAlignEnd,
+			       }}>{value}</text>
+		       </box>
+	       </row>
+	if last {
+		return row
+	}
+	return <stack style={{Width: "fill"}}>
+		       {row}
+		       <divider style={{Color: theme.Border}} />
+	       </stack>
+}

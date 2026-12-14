@@ -1,0 +1,40 @@
+package nav
+
+import (
+	"testing"
+
+	"github.com/xmhrnx/giode/v2"
+)
+
+type testPage struct{ views int }
+
+func (p *testPage) View() giode.Element {
+	p.views++
+	return <text>Page</text>
+}
+
+func TestTabAndStackNavigation(t *testing.T) {
+	home, explore, detail := new(testPage), new(testPage), new(testPage)
+	n := New(home, explore)
+	n.SetTab(1)
+	n.Push(detail)
+	n.View()
+	if detail.views != 1 || explore.views != 0 || n.Depth() != 1 {
+		t.Fatal("pushed page should cover the tab")
+	}
+	if !n.Back() || n.Tab() != 1 || n.Depth() != 0 {
+		t.Fatal("back should return to Explore")
+	}
+	n.View()
+	if explore.views != 1 {
+		t.Fatal("Explore did not render")
+	}
+	if !n.Back() || n.Tab() != 0 || n.Back() {
+		t.Fatal("back should stop at Home")
+	}
+	n.Push(detail)
+	n.SetTab(1)
+	if n.Depth() != 0 {
+		t.Fatal("switching tabs should discard the stack")
+	}
+}

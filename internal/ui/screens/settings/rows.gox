@@ -1,0 +1,40 @@
+package settings
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// licensesRow opens the open-source licenses.
+func (s *Screen) licensesRow() giode.Element {
+	return s.licenses.Content(func(p giode.PressState) giode.Element {
+		bg := theme.Surface
+		if p.Pressed {
+			bg = theme.Pressed()
+		}
+		return <row style={{
+			       Width: "fill", Gap: 12, Align: "center", Wrap: "nowrap",
+			       Padding: "14 16", Background: bg, BorderRadius: theme.RadiusCard,
+			       BorderWidth: 1, BorderColor: theme.Border,
+		       }}>
+			       <components.IconBadge icon="info" color={theme.Primary} size={36} />
+			       <box style={{FlexGrow: 1}}>
+				       <text style={theme.Body()}>{tr.T("settings.licenses")}</text>
+			       </box>
+			       <theme.Icon name="chevron-right" size={18} color={theme.Muted} />
+		       </row>
+	}).Label(tr.T("settings.licenses")).OnClick(func(giode.ClickEvent) { s.env.Routes.OpenLicenses() })
+}
+
+// settingRow puts an icon before a setting's control.
+func settingRow(icon string, control giode.Element) giode.Element {
+	return <row style={{Width: "fill", Gap: 12, Align: "center", Wrap: "nowrap"}}>
+		       <components.IconBadge icon={icon} color={theme.Primary} size={36} />
+		       <box style={{FlexGrow: 1}}>
+			       {control}
+		       </box>
+	       </row>
+}

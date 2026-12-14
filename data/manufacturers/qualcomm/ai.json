@@ -23,7 +23,9 @@
         "fp16_tflops": 175,
         "int8_tops": 350,
         "tdp_w": 75,
-        "interface": "PCIe 4.0 x8"
+        "interface": "PCIe 4.0 x8",
+        "pcie_version": "4.0",
+        "pcie_lanes": 8
       },
       "na": [
         "transistors",
@@ -58,7 +60,9 @@
         "fp16_tflops": 290,
         "int8_tops": 870,
         "tdp_w": 150,
-        "interface": "PCIe 4.0 x16"
+        "interface": "PCIe 4.0 x16",
+        "pcie_version": "4.0",
+        "pcie_lanes": 16
       },
       "na": [
         "transistors",

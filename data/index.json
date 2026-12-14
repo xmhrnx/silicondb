@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "updated": "2026-11-16",
+  "updated": "2026-12-14",
   "schema": {
     "path": "schema.json",
     "rev": "a7e59ff2f9660066"
@@ -104,7 +104,7 @@
           "path": "manufacturers/amazon/cpu.json",
           "category": "cpu",
           "count": 5,
-          "rev": "5cc2c615528f26a4"
+          "rev": "c978269010e591bf"
         }
       ]
     },
@@ -120,7 +120,7 @@
           "path": "manufacturers/amd/ai.json",
           "category": "ai",
           "count": 14,
-          "rev": "a96a050e766d9820"
+          "rev": "579a55b7ccf77f02"
         },
         {
           "path": "manufacturers/amd/apu.json",
@@ -132,13 +132,13 @@
           "path": "manufacturers/amd/cpu.json",
           "category": "cpu",
           "count": 109,
-          "rev": "bc275fc54a642a4c"
+          "rev": "c7d5ef5a6b68049f"
         },
         {
           "path": "manufacturers/amd/gpu.json",
           "category": "gpu",
           "count": 40,
-          "rev": "5c900f7ed91bddf9"
+          "rev": "42b498887a6680b1"
         }
       ]
     },
@@ -154,7 +154,7 @@
           "path": "manufacturers/ampere/cpu.json",
           "category": "cpu",
           "count": 6,
-          "rev": "ff6c6f0c7596706c"
+          "rev": "bee270bf87b03193"
         }
       ]
     },
@@ -386,7 +386,7 @@
           "path": "manufacturers/google/ai.json",
           "category": "ai",
           "count": 9,
-          "rev": "dc390ebacd1b163c"
+          "rev": "924394939f5b2318"
         },
         {
           "path": "manufacturers/google/soc.json",
@@ -424,7 +424,7 @@
           "path": "manufacturers/groq/ai.json",
           "category": "ai",
           "count": 1,
-          "rev": "79758858b348f3d7"
+          "rev": "2b370084289926ce"
         }
       ]
     },
@@ -456,7 +456,7 @@
           "path": "manufacturers/hisilicon/ai.json",
           "category": "ai",
           "count": 5,
-          "rev": "1f71d40d373d478c"
+          "rev": "cb461772e44cf489"
         },
         {
           "path": "manufacturers/hisilicon/soc.json",
@@ -494,7 +494,7 @@
           "path": "manufacturers/huawei/cpu.json",
           "category": "cpu",
           "count": 3,
-          "rev": "c3c53ddbbb473605"
+          "rev": "a618efc431dd3d3a"
         }
       ]
     },
@@ -526,7 +526,7 @@
           "path": "manufacturers/ibm/ai.json",
           "category": "ai",
           "count": 3,
-          "rev": "273b50716f3c12b6"
+          "rev": "a437545c65fdda21"
         },
         {
           "path": "manufacturers/ibm/cpu.json",
@@ -580,19 +580,19 @@
           "path": "manufacturers/intel/ai.json",
           "category": "ai",
           "count": 6,
-          "rev": "9d64a79b61f4f55a"
+          "rev": "c452c1e1ad9615d7"
         },
         {
           "path": "manufacturers/intel/cpu.json",
           "category": "cpu",
           "count": 193,
-          "rev": "ad9c2f01e3fcc571"
+          "rev": "02ee944d14596ef9"
         },
         {
           "path": "manufacturers/intel/gpu.json",
           "category": "gpu",
           "count": 12,
-          "rev": "c282be3adb60ab61"
+          "rev": "67a9dbb8ac001707"
         },
         {
           "path": "manufacturers/intel/mcu.json",
@@ -636,7 +636,7 @@
           "path": "manufacturers/loongson/cpu.json",
           "category": "cpu",
           "count": 10,
-          "rev": "97990630182cff01"
+          "rev": "f975594d79a80807"
         }
       ]
     },
@@ -684,7 +684,7 @@
           "path": "manufacturers/meta/ai.json",
           "category": "ai",
           "count": 2,
-          "rev": "6732daeffdcf640a"
+          "rev": "28bbb1b449108401"
         }
       ]
     },
@@ -722,7 +722,7 @@
           "path": "manufacturers/microsoft/cpu.json",
           "category": "cpu",
           "count": 2,
-          "rev": "3b492c6dc5d0154c"
+          "rev": "a36e445cb6a5875a"
         }
       ]
     },
@@ -754,7 +754,7 @@
           "path": "manufacturers/moore-threads/gpu.json",
           "category": "gpu",
           "count": 3,
-          "rev": "4da5b8c52e183c98"
+          "rev": "55e5a2837f0624dd"
         }
       ]
     },
@@ -874,7 +874,7 @@
           "path": "manufacturers/nvidia/ai.json",
           "category": "ai",
           "count": 24,
-          "rev": "4aecaeed3c7c3438"
+          "rev": "560938eea1661856"
         },
         {
           "path": "manufacturers/nvidia/cpu.json",
@@ -886,7 +886,7 @@
           "path": "manufacturers/nvidia/gpu.json",
           "category": "gpu",
           "count": 111,
-          "rev": "d9782f27d54a40ad"
+          "rev": "2e342e549ee93482"
         },
         {
           "path": "manufacturers/nvidia/soc.json",
@@ -946,7 +946,7 @@
           "path": "manufacturers/qualcomm/ai.json",
           "category": "ai",
           "count": 3,
-          "rev": "44de012b44d1b577"
+          "rev": "ada9c31d7b9ae71d"
         },
         {
           "path": "manufacturers/qualcomm/soc.json",
@@ -967,8 +967,8 @@
         {
           "path": "manufacturers/raspberry-pi/mcu.json",
           "category": "mcu",
-          "count": 3,
-          "rev": "f624c9124fdd8175"
+          "count": 5,
+          "rev": "5c8d728e404d0ec8"
         }
       ]
     },
@@ -1038,7 +1038,7 @@
           "path": "manufacturers/s3/gpu.json",
           "category": "gpu",
           "count": 14,
-          "rev": "d37c2489b03d4731"
+          "rev": "d11cef5486e42e6c"
         }
       ]
     },
@@ -1054,7 +1054,7 @@
           "path": "manufacturers/sambanova/ai.json",
           "category": "ai",
           "count": 3,
-          "rev": "dfc8aa82e98382c8"
+          "rev": "a827c6c09539df71"
         }
       ]
     },
@@ -1162,7 +1162,7 @@
           "path": "manufacturers/tenstorrent/ai.json",
           "category": "ai",
           "count": 6,
-          "rev": "0d33be44ea3f747f"
+          "rev": "df4b8c803ba8640f"
         }
       ]
     },
@@ -1336,7 +1336,7 @@
           "path": "manufacturers/zhaoxin/cpu.json",
           "category": "cpu",
           "count": 1,
-          "rev": "835cc5f06fcabbed"
+          "rev": "e035cfa0ab1af4fb"
         }
       ]
     },

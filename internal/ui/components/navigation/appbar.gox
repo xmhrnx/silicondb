@@ -1,0 +1,24 @@
+package navigation
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+)
+
+// AppBar is a screen's title row: an optional leading element (a back
+// button), the title with an optional subtitle, and trailing actions.
+func AppBar(leading giode.Element, title, subtitle string, trailing ...giode.Element) giode.Element {
+	return <row style={{Width: "fill", Align: "center", Gap: 12, Wrap: "nowrap", Padding: "14 0 10"}}>
+		       <visible if={leading != nil}>{leading}</visible>
+		       <stack style={{FlexGrow: 1, Gap: 2}}>
+			       <text style={theme.Title().With(giode.Styles{MaxLines: 2, TextOverflow: "ellipsis", LineHeight: 32})}>{title}</text>
+			       <visible if={subtitle != ""}>
+				       <text style={theme.Caption().With(giode.Styles{FontSize: 13.5})}>{subtitle}</text>
+			       </visible>
+		       </stack>
+		       <visible if={len(trailing) > 0}>
+			       <row style={{Gap: 8, Align: "center", Wrap: "nowrap"}}>{...trailing}</row>
+		       </visible>
+	       </row>
+}

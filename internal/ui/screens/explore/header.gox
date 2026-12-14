@@ -1,0 +1,84 @@
+package explore
+
+import (
+	"fmt"
+
+	"github.com/xmhrnx/giode/v2"
+	"github.com/xmhrnx/giode/v2/ui/components/chip"
+
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/store"
+	"github.com/mehran9675/silicondb/internal/ui/components/controls"
+	"github.com/mehran9675/silicondb/internal/ui/components/navigation"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// header is the title, search field and filters above the results.
+func (s *Screen) header(cat *model.Catalog) giode.Element {
+	return <stack style={{Width: "fill", Gap: 12}}>
+		       <navigation.AppBar leading={nil} title={tr.T("explore.title")} subtitle={tr.Count("count.chips", len(s.results))} />
+		       <s.search.View />
+		       <s.categoryChips cat={cat} />
+		       <s.decadeChips cat={cat} />
+		       <visible if={s.query.Maker != ""}>
+			       <s.makerChip cat={cat} />
+		       </visible>
+		       <s.sort.View />
+		       <box style={{Height: 2}} />
+	       </stack>
+}
+
+// categoryChips filters by category.
+func (s *Screen) categoryChips(cat *model.Catalog) giode.Element {
+	counts := cat.CountByCategory()
+	chips := []giode.Element{s.filterChip("cat", "", tr.T("common.all"), s.query.Category == "", func() { s.query.Category = "" })}
+	for _, c := range cat.Schema.Categories {
+		if counts[c.ID] == 0 {
+			continue
+		}
+		id := c.ID
+		chips = append(chips, s.filterChip("cat", id, tr.CategoryName(c), s.query.Category == id, func() {
+			if s.query.Category == id {
+				s.query.Category = ""
+			} else {
+				s.query.Category = id
+			}
+		}))
+	}
+	return <row style={{Width: "fill", Gap: 8}}>
+		       {...chips}
+	       </row>
+}
+
+// decadeChips filters by decade of release.
+func (s *Screen) decadeChips(cat *model.Catalog) giode.Element {
+	var chips []giode.Element
+	for _, d := range store.Decades(cat) {
+		chips = append(chips, s.filterChip("decade", fmt.Sprint(d), tr.T("explore.decade", "decade", fmt.Sprint(d)), s.query.Decade == d, func() {
+			if s.query.Decade == d {
+				s.query.Decade = 0
+			} else {
+				s.query.Decade = d
+			}
+		}))
+	}
+	return <row style={{Width: "fill", Gap: 8}}>
+		       {...chips}
+	       </row>
+}
+
+// makerChip shows the manufacturer filter, removable.
+func (s *Screen) makerChip(cat *model.Catalog) giode.Element {
+	c := giode.Keyed("explore-maker", s.query.Maker, func() *chip.Chip {
+		return <chip label={cat.MakerName(s.query.Maker)} icon={<theme.Icon name="factory" size={14} color={theme.OnPrimary} />} selected={true} onRemove={func() { s.query.Maker = "" }} />
+	})
+	return <row style={{Gap: 8}}>
+		       {c}
+	       </row>
+}
+
+// filterChip is a selectable chip, kept per (group, id).
+func (s *Screen) filterChip(group, id, label string, selected bool, onClick func()) giode.Element {
+	return <controls.FilterChip scope={"explore-" + group} id={id} label={label} count="" selected={selected} onClick={onClick} />
+}

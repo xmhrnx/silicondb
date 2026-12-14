@@ -1,0 +1,60 @@
+package controls
+
+import (
+	"github.com/xmhrnx/giode/v2"
+	textfield "github.com/xmhrnx/giode/v2/ui/components/input"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// SearchBar is a rounded search field with a magnifier and a clear
+// button. Create it once.
+type SearchBar struct {
+	Field *textfield.Input
+	clear *giode.PressableElement
+	hint  string
+}
+
+// NewSearchBar returns a search bar whose placeholder is the message
+// hint.
+func NewSearchBar(hint string) *SearchBar {
+	b := &SearchBar{hint: hint}
+	b.Field = <Input.Text placeholder={tr.T(hint)} style={{
+		          FontFamily: theme.Family, FontSize: 15,
+		          Color: theme.Text, Background: "transparent", BorderColor: "transparent",
+		          Padding: "12 0",
+	          }} />
+	b.clear = <pressable content={func(s giode.PressState) giode.Element {
+		          return <box style={{Padding: 6}}>
+			                 <theme.Icon name="close" size={16} color={theme.Muted} />
+		                 </box>
+	          }} label={tr.T("common.clear_search")} onClick={func(giode.ClickEvent) {
+		          b.Field.ChangeText("")
+	          }} />
+	return b
+}
+
+// Text returns the current query.
+func (b *SearchBar) Text() string { return b.Field.Text() }
+
+// View lays the bar out.
+func (b *SearchBar) View() giode.Element {
+	b.Field.Placeholder(tr.T(b.hint))
+	border := theme.Border
+	if b.Field.Focused() {
+		border = theme.Primary
+	}
+	return <row style={{
+		       Width: "fill", Align: "center", Gap: 10, Wrap: "nowrap",
+		       Padding:      giode.Inset{Left: 16, Right: 8},
+		       Background:   theme.Surface,
+		       BorderRadius: 16,
+		       BorderWidth:  1,
+		       BorderColor:  border,
+	       }}>
+		       <theme.Icon name="search" size={18} color={theme.Muted} />
+		       <box style={{FlexGrow: 1}}>{b.Field}</box>
+		       <visible if={b.Field.Text() != ""}>{b.clear}</visible>
+	       </row>
+}

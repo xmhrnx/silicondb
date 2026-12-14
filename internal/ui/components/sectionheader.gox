@@ -1,0 +1,16 @@
+package components
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+)
+
+// SectionHeader titles a section, with an optional element (a "See all"
+// link) on the right.
+func SectionHeader(title string, trailing giode.Element) giode.Element {
+	return <row style={{Width: "fill", Align: "center", Justify: "space-between", Wrap: "nowrap", Padding: "8 0 2"}}>
+		       <text style={theme.Heading()}>{title}</text>
+		       <visible if={trailing != nil}>{trailing}</visible>
+	       </row>
+}

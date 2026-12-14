@@ -1,0 +1,39 @@
+package navigation
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// NavTab is one destination of the bottom navigation bar; Label is a
+// message key.
+type NavTab struct {
+	Icon, Label string
+}
+
+// navTabItem draws a tab: the icon on a pill when selected, and its label.
+func navTabItem(t NavTab, selected bool, s giode.PressState) giode.Element {
+	color := theme.Muted
+	pill := "transparent"
+	if selected {
+		color = theme.Primary
+		pill = theme.Tint(theme.Primary, 0.16)
+	} else if s.Pressed || s.Hovered {
+		color = theme.Text
+	}
+	weight := "medium"
+	if selected {
+		weight = "semibold"
+	}
+	return <stack style={{Width: "fill", Align: "center", Gap: 4, Padding: "8 0"}}>
+		       <box style={{
+			       Width: 56, Height: 30, Align: "center", Justify: "center",
+			       Background: pill, BorderRadius: theme.RadiusPill,
+		       }}>
+			       <theme.Icon name={t.Icon} size={21} color={color} />
+		       </box>
+		       <text style={{FontFamily: theme.Family, FontSize: 11.5, FontWeight: weight, Color: color}}>{tr.T(t.Label)}</text>
+	       </stack>
+}

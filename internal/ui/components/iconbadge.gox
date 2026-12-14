@@ -1,0 +1,23 @@
+// Package components holds the app's reusable UI pieces, one per file.
+package components
+
+import (
+	"github.com/xmhrnx/giode/v2"
+	"github.com/xmhrnx/giode/v2/ui/styles/properties"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+)
+
+// IconBadge is an icon centered on a softly tinted rounded square.
+func IconBadge(icon, color string, size int) giode.Element {
+	return <box style={{
+		       Width:        properties.Width(size),
+		       Height:       properties.Height(size),
+		       Align:        "center",
+		       Justify:      "center",
+		       Background:   theme.Tint(color, 0.16),
+		       BorderRadius: properties.BorderRadius(size * 3 / 10),
+	       }}>
+		       <theme.Icon name={icon} size={size * 11 / 20} color={color} />
+	       </box>
+}

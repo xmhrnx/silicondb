@@ -1,0 +1,64 @@
+package components
+
+import (
+	"fmt"
+	"strconv"
+
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// MakerRow is a list row for a manufacturer with its chip count. Its
+// press state is kept per manufacturer; the content and click handler are
+// set every frame, so the same company can open different pages from
+// different lists.
+func MakerRow(m *model.Manufacturer, count int, onClick func()) giode.Element {
+	p := giode.Keyed("makerrow", m, func() *giode.PressableElement { return <pressable content={nil} /> })
+	return p.Content(func(s giode.PressState) giode.Element {
+		bg := theme.Surface
+		if s.Pressed {
+			bg = theme.Pressed()
+		} else if s.Hovered {
+			bg = theme.Raised()
+		}
+		return <row style={{
+			       Width: "fill", Align: "center", Gap: 14, Wrap: "nowrap",
+			       Padding:      "12 14",
+			       Background:   bg,
+			       BorderRadius: 18,
+			       BorderWidth:  1,
+			       BorderColor:  theme.Border,
+		       }}>
+			       <avatar name={m.Name} style={{Width: 44}} />
+			       <stack style={{FlexGrow: 1, Gap: 3}}>
+				       <text style={theme.Strong().With(giode.Styles{MaxLines: 1, TextOverflow: giode.TextOverflowEllipsis})}>{m.Name}</text>
+				       <text style={theme.Caption().With(giode.Styles{MaxLines: 1, TextOverflow: giode.TextOverflowEllipsis})}>{MakerSubtitle(m)}</text>
+			       </stack>
+			       <box style={{
+				       Padding: "4 10", Background: theme.Raised(), BorderRadius: theme.RadiusPill,
+			       }}>
+				       <text style={{FontFamily: theme.Family, FontSize: 12.5, FontWeight: "semibold", Color: theme.Text}}>{fmt.Sprint(count)}</text>
+			       </box>
+			       <theme.Icon name="chevron-right" size={18} color={theme.Muted} />
+		       </row>
+	}).Label(m.Name).OnClick(func(giode.ClickEvent) { onClick() })
+}
+
+// MakerSubtitle is "Country · 1968–today".
+func MakerSubtitle(m *model.Manufacturer) string {
+	s := m.Country
+	if m.Founded != 0 {
+		end := tr.T("makers.today")
+		if m.Defunct != 0 {
+			end = strconv.Itoa(m.Defunct)
+		}
+		if s != "" {
+			s += " · "
+		}
+		s += tr.T("makers.founded", "from", strconv.Itoa(m.Founded), "to", end)
+	}
+	return s
+}

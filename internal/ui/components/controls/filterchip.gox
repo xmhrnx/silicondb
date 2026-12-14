@@ -1,0 +1,36 @@
+package controls
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+)
+
+// FilterChip is a selectable pill for filters, with an optional count.
+// It holds press state, so it is looked up by (scope, id).
+func FilterChip(scope, id, label, count string, selected bool, onClick func()) giode.Element {
+	p := giode.Keyed("filterchip/"+scope, id, func() *giode.PressableElement {
+		return <pressable content={nil} />
+	})
+	return p.Content(func(s giode.PressState) giode.Element {
+		bg, fg, border := theme.Surface, theme.Text, theme.Border
+		switch {
+		case selected:
+			bg, fg, border = theme.Primary, theme.OnPrimary, theme.Primary
+		case s.Pressed:
+			bg = theme.Pressed()
+		case s.Hovered:
+			bg = theme.Raised()
+		}
+		return <row style={{
+			       Gap: 6, Align: "center", Wrap: "nowrap",
+			       Padding: "8 14", Background: bg, BorderRadius: theme.RadiusPill,
+			       BorderWidth: 1, BorderColor: border,
+		       }}>
+			       <text style={{FontFamily: theme.Family, FontSize: 13.5, FontWeight: "medium", Color: fg}}>{label}</text>
+			       <visible if={count != ""}>
+				       <text style={{FontFamily: theme.Family, FontSize: 12, Color: fg, Opacity: 0.65}}>{count}</text>
+			       </visible>
+		       </row>
+	}).Label(label).OnClick(func(giode.ClickEvent) { onClick() })
+}

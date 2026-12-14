@@ -25,6 +25,7 @@
         "l3_cache_kb": 32768,
         "memory_type": "DDR4",
         "interface": "PCIe 3.0",
+        "pcie_version": "3.0",
         "instruction_sets": [
           "NEON",
           "Crypto"
@@ -77,6 +78,7 @@
         "memory_channels": 4,
         "tdp_w": 85,
         "interface": "PCIe 3.0 (46 lanes)",
+        "pcie_version": "3.0",
         "pcie_lanes": 46,
         "instruction_sets": [
           "NEON",

@@ -1,0 +1,37 @@
+package app
+
+import (
+	"github.com/xmhrnx/giode/v2"
+
+	"github.com/mehran9675/silicondb/internal/store"
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+func (a *App) view() giode.Element {
+	return <stack style={{Width: "fill", Height: "fill"}}>
+		       <responsive>
+			       <breakpoint maxWidth={600} name="compact" view={a.page} />
+			       <breakpoint name="wide" view={a.page} />
+		       </responsive>
+		       {a.env.Toasts}
+	       </stack>
+}
+
+// page is the current screen above the tab bar, or the first-run states.
+func (a *App) page() giode.Element {
+	st := a.env.Store.Status.Get()
+	if a.env.Store.Catalog.Get() == nil {
+		if st.Phase == store.Failed {
+			a.retry.Label(tr.T("common.try_again"))
+			return <components.EmptyState icon="cloud" title={tr.T("offline.title")} message={tr.T("offline.message", "error", st.Err)} action={a.retry} />
+		}
+		return <components.Splash st={st} />
+	}
+	return <stack style={{Width: "fill", Height: "fill"}}>
+		       <box style={{Width: "fill", FlexGrow: 1}}>
+			       <a.nav.View />
+		       </box>
+		       <a.bar.View />
+	       </stack>
+}

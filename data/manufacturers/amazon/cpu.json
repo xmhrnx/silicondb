@@ -24,6 +24,7 @@
         "l2_cache_kb": 8192,
         "memory_type": "DDR4",
         "interface": "PCIe 3.0",
+        "pcie_version": "3.0",
         "instruction_sets": [
           "NEON",
           "Crypto"
@@ -76,6 +77,7 @@
         "memory_speed_mts": 3200,
         "memory_channels": 8,
         "interface": "PCIe 4.0",
+        "pcie_version": "4.0",
         "pcie_lanes": 64,
         "instruction_sets": [
           "NEON",
@@ -130,6 +132,7 @@
         "memory_speed_mts": 4800,
         "memory_channels": 8,
         "interface": "PCIe 5.0",
+        "pcie_version": "5.0",
         "pcie_lanes": 32,
         "instruction_sets": [
           "NEON",
@@ -183,6 +186,7 @@
         "memory_speed_mts": 5600,
         "memory_channels": 12,
         "interface": "PCIe 5.0",
+        "pcie_version": "5.0",
         "pcie_lanes": 96,
         "instruction_sets": [
           "NEON",
@@ -231,6 +235,7 @@
         "l2_cache_kb": 393216,
         "memory_type": "DDR5",
         "interface": "PCIe 6.0",
+        "pcie_version": "6.0",
         "instruction_sets": [
           "NEON",
           "SVE2",

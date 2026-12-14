@@ -1,0 +1,107 @@
+// Package detail shows every specification of one chip.
+package detail
+
+import (
+	"github.com/xmhrnx/giode/v2"
+	"github.com/xmhrnx/giode/v2/ui/components/scroll"
+	"github.com/xmhrnx/giode/v2/ui/i18n"
+
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/mehran9675/silicondb/internal/ui/components/controls"
+	"github.com/mehran9675/silicondb/internal/ui/components/navigation"
+	"github.com/mehran9675/silicondb/internal/ui/components/specs"
+	"github.com/mehran9675/silicondb/internal/ui/env"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+// Screen is a chip's specification sheet.
+type Screen struct {
+	env     *env.Env
+	id      string
+	scroll  *scroll.Scroll
+	back    *controls.RoundButton
+	compare *controls.RoundButton
+}
+
+// New returns the screen for the chip with id.
+func New(e *env.Env, id string) *Screen {
+	s := &Screen{env: e, id: id}
+	s.scroll = <scroll content={s.memo} style={{ScrollBar: giode.ScrollBar{HiddenMaxWidth: 600}}} />
+	s.back = <controls.NewRoundButton icon="chevron-left" label={tr.T("common.back")} onClick={e.Routes.Back} />
+	s.compare = <controls.NewRoundButton icon="compare" label={tr.T("detail.compare")} onClick={s.toggleCompare} />
+	e.Store.Viewed(id)
+	return s
+}
+
+// View lays the screen out.
+func (s *Screen) View() giode.Element { return s.scroll }
+
+func (s *Screen) toggleCompare() {
+	if s.env.Store.ToggleCompare(s.id) {
+		s.env.Toasts.Show(giode.ToastSuccess, tr.T("detail.added"))
+	} else {
+		s.env.Toasts.Show(giode.ToastInfo, tr.T("detail.removed"))
+	}
+}
+
+// memo replays the screen's last drawing until something it shows
+// changes: the catalog or sync status (States, tracked by Memo), the
+// language, or the deps passed here.
+func (s *Screen) memo() giode.Element {
+	return giode.Memo(s, s.content, i18n.Version(), s.env.Store.InCompare(s.id), giode.Compact())
+}
+
+func (s *Screen) content() giode.Element {
+	cat := s.env.Store.Catalog.Get()
+	chip := cat.Chip(s.id)
+	if chip == nil {
+		return <components.Column gap={16}>
+			       <navigation.AppBar leading={s.back} title={tr.T("common.not_found")} subtitle="" />
+			       <components.EmptyState icon="alert" title={tr.T("detail.missing.title")} message={tr.T("detail.missing.message")} action={nil} />
+		       </components.Column>
+	}
+	if s.env.Store.InCompare(s.id) {
+		s.compare.Icon("check", theme.Primary)
+	} else {
+		s.compare.Icon("plus", "")
+	}
+	children := []giode.Element{
+		<navigation.AppBar leading={s.back} title="" subtitle="">
+			{s.compare}
+		</navigation.AppBar>,
+		hero(s.env, cat, chip),
+		highlights(cat, chip),
+	}
+	if title, scores := benchmarks(cat, chip); len(scores) > 0 {
+		color := cat.Schema.Category(chip.Category).Color
+		children = append(children, <specs.BenchmarkSection title={title} note={tr.T("detail.benchmarks_note")} color={color} scores={scores} />)
+	}
+	for _, sec := range sections(cat.Schema, chip) {
+		children = append(children, <specs.SpecSection title={sec.title} lines={sec.lines} />)
+	}
+	children = append(children, related(s.env, cat, chip))
+	return <components.Column gap={16}>
+		       {...children}
+	       </components.Column>
+}
+
+// related lists other chips of the same generation and manufacturer.
+func related(e *env.Env, cat *model.Catalog, chip *model.Chip) giode.Element {
+	gen := chip.GenerationName()
+	rows := []giode.Element{<components.SectionHeader title={tr.T("detail.more_in", "family", gen)} trailing={nil} />}
+	for _, c := range cat.ChipsBy(chip.Manufacturer) {
+		if c == chip || c.GenerationName() != gen || len(rows) > 5 {
+			continue
+		}
+		id := c.ID
+		rows = append(rows, <components.ChipRow scope="related" cat={cat} chip={c} onClick={func() { e.Routes.OpenChip(id) }} />)
+	}
+	if len(rows) == 1 {
+		return nil
+	}
+	return <stack style={{Width: "fill", Gap: 10}}>
+		       {...rows}
+	       </stack>
+}

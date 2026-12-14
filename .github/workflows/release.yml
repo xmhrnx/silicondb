@@ -33,9 +33,11 @@ jobs:
           bt="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
           curl -fsSL -o "$RUNNER_TEMP/bundletool.jar" https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
           sudo cp "$RUNNER_TEMP/bundletool.jar" "$bt/bundletool.jar"
+      - run: go install github.com/xmhrnx/giode/v2/cli/cmd/giode@v2.0.23-alpha.1
+      - run: giode version
       - name: Test (giode.toml ci.test)
         run: |
-          go run ./cmd/indexgen -check && go test ./internal/model/... ./internal/data/... ./internal/format/... ./internal/store/...
+          go run ./cmd/indexgen -check && giode fmt -check . && giode test ./...
 
   linux:
     needs: test
@@ -56,7 +58,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc pkg-config libwayland-dev libx11-dev libx11-xcb-dev libxkbcommon-x11-dev libgles2-mesa-dev libegl1-mesa-dev libffi-dev libxcursor-dev libvulkan-dev nsis osslsigncode
-          go install github.com/xmhrnx/giode-cli/cmd/giode@v0.1.35-alpha.1
+          go install github.com/xmhrnx/giode/v2/cli/cmd/giode@v2.0.23-alpha.1
+          giode version
       - name: Project setup (giode.toml ci.setup)
         run: |
           bt="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)"
@@ -103,7 +106,8 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
-      - run: go install github.com/xmhrnx/giode-cli/cmd/giode@v0.1.35-alpha.1
+      - run: go install github.com/xmhrnx/giode/v2/cli/cmd/giode@v2.0.23-alpha.1
+      - run: giode version
       - name: Signing certificate and profile
         if: env.IOS_CERT_BASE64 != '' && env.IOS_PROFILE_BASE64 != ''
         env:
