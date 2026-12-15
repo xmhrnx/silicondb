@@ -16,6 +16,14 @@ platforms = ["android", "ios"]
 licenses = "assets/licenses.json"
 
 [android]
+# Giode tries these in order for each POM, JAR and AAR. Shared CI runners
+# can hit Maven Central's rate limit, so include Google's Central mirror.
+repositories = [
+  "https://dl.google.com/dl/android/maven2",
+  "https://repo.maven.apache.org/maven2",
+  "https://maven-central.storage-download.googleapis.com/maven2",
+  "https://repo1.maven.org/maven2",
+]
 min_sdk = 24
 target_sdk = 36                   # Google Play requires Android 16 (API 36) for new apps and updates since 31 Aug 2026
 # Gio handles the back gesture in onBackPressed(), which Android 16 stops
