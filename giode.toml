@@ -3,8 +3,8 @@
 
 [app]
 name = "Silicon DB"
-id = "com.mehran9675.silicondb"
-version = "1.0.0"
+id = "app.silicondb"
+version = "1.0.2"
 build = 1
 icon = "assets/icon.png"
 splash_color = "#08090D"       # launch screen: the app's dark background, until its first frame
