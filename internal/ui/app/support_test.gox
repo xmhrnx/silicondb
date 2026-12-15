@@ -1,0 +1,78 @@
+package app
+
+import (
+	"image"
+	"testing"
+	"time"
+
+	"gioui.org/f32"
+	"gioui.org/io/input"
+	"gioui.org/io/pointer"
+	"gioui.org/layout"
+	"gioui.org/op"
+	"gioui.org/unit"
+	"github.com/xmhrnx/giode/v2/ui"
+
+	"github.com/mehran9675/silicondb/internal/model"
+	"github.com/mehran9675/silicondb/internal/store"
+)
+
+// Exercise the actual buttons and sheet without a display or a live relay.
+func TestSupport(t *testing.T) {
+	st := store.New("")
+	st.SetLocale("en")
+	st.Status.Set(store.SyncStatus{Phase: store.Failed, Err: "offline"})
+	a := New(st)
+	var router input.Router
+	var ops op.Ops
+	now := time.Now()
+	size := image.Pt(340, 620)
+	render := func() {
+		// Let the sheet animation settle before checking the button bounds.
+		for range 5 {
+			ops.Reset()
+			now = now.Add(100 * time.Millisecond)
+			gtx := layout.Context{
+				Ops: &ops, Constraints: layout.Exact(size),
+				Metric: unit.Metric{PxPerDp: 1, PxPerSp: 1},
+				Now:    now, Source: router.Source(),
+			}
+			ui.Frame(gtx, a.view())
+			router.Frame(&ops)
+		}
+	}
+	button := func(label string) image.Rectangle {
+		t.Helper()
+		for _, node := range router.AppendSemantics(nil) {
+			if node.Desc.Label == label && node.Desc.Bounds.In(image.Rectangle{Max: size}) {
+				return node.Desc.Bounds
+			}
+		}
+		t.Fatalf("%q is missing or outside the window", label)
+		return image.Rectangle{}
+	}
+	tap := func(label string) {
+		t.Helper()
+		b := button(label)
+		pos := f32.Pt(float32(b.Min.X+b.Max.X)/2, float32(b.Min.Y+b.Max.Y)/2)
+		router.Queue(pointer.Event{Kind: pointer.Press, Source: pointer.Touch, Position: pos},
+			pointer.Event{Kind: pointer.Release, Source: pointer.Touch, Position: pos})
+		render()
+	}
+
+	render()
+	tap("Report a problem")
+	button("Send")
+	tap("Cancel")
+
+	// Fit the entire Settings scroll area while keeping a narrow phone width.
+	size.Y = 1600
+	st.Catalog.Set(&model.Catalog{})
+	a.nav.SetTab(tabSettings)
+	render()
+	button("Copy sync info")
+	button("Donate")
+	button("Privacy policy")
+	tap("Report a problem")
+	button("Send")
+}

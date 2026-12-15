@@ -1,0 +1,85 @@
+package settings
+
+import (
+	"context"
+
+	"github.com/xmhrnx/giode/v2"
+	"github.com/xmhrnx/giode/v2/services/store"
+	"github.com/xmhrnx/giode/v2/services/support"
+	"github.com/xmhrnx/giode/v2/system/open"
+
+	"github.com/mehran9675/silicondb/internal/ui/components"
+	"github.com/mehran9675/silicondb/internal/ui/env"
+	"github.com/mehran9675/silicondb/internal/ui/theme"
+	"github.com/mehran9675/silicondb/internal/ui/tr"
+)
+
+const (
+	reportURL  = "https://support.giode.dev/report"
+	privacyURL = "https://xmhrnx.github.io/silicondb/#privacy"
+)
+
+// Help owns the persistent controls and the sheets rendered at the window root.
+type Help struct {
+	Sheets                           *support.Support
+	report, donate, copyLog, privacy *giode.ButtonElement
+	donateHint                       string
+}
+
+func supportOptions(e *env.Env) support.Options {
+	return support.Options{
+		ReportURL: reportURL,
+		App:       "silicondb",
+		Name:      "Silicon DB",
+		DonateURL: "https://ko-fi.com/xmhrnx",
+		Tips:      []string{"tip_coffee", "tip_lunch", "tip_dinner"},
+		Logs:      e.Store.SyncDiagnostics,
+		Toasts:    e.Toasts,
+	}
+}
+
+// NewHelp connects Settings and the first-run error screen to the same report form.
+func NewHelp(window *giode.App, e *env.Env) *Help {
+	h := &Help{}
+	h.Sheets = <support.New props={window, supportOptions(e)} />
+	h.report = <button label="" style={{BorderRadius: 12}} onClick={h.Sheets.Report} />
+	// Store receipt checks can be expensive, so keep them out of the layout loop.
+	if h.Sheets.CanDonate() {
+		h.donateHint = "support.coffee"
+		if store.BillingRequired() {
+			h.donateHint = "support.tip"
+		}
+		h.donate = <button label="" style={{BorderRadius: 12}} onClick={h.Sheets.Donate} />
+	}
+	h.copyLog = <button label="" style={{BorderRadius: 12}} variant={giode.VariantOutlined} onClick={func() {
+		            window.SetClipboard(e.Store.SyncDiagnostics())
+		            e.Toasts.Show(giode.ToastSuccess, tr.T("support.copied"))
+	            }} />
+	h.privacy = <button label="" variant={giode.VariantGhost} onClick={func() {
+		            go func() {
+			            if err := open.URL(context.Background(), window, privacyURL); err != nil {
+				            window.Post(func() { e.Toasts.Show(giode.ToastError, tr.T("support.privacy_error", "error", err.Error())) })
+			            }
+		            }()
+	            }} />
+	return h
+}
+
+// Card renders the Help & support section in Settings.
+func (h *Help) Card() giode.Element {
+	return <components.Card st={giode.Styles{Gap: 12}}>
+		       <text style={theme.Overline().With(giode.Styles{Color: theme.Primary})}>{tr.T("support.title")}</text>
+		       <text style={theme.Caption().With(giode.Styles{LineHeight: 19})}>{tr.T("support.report_hint")}</text>
+		       <row style={{Gap: 8}}>
+			       {h.report.Label(tr.T("support.report"))}
+			       {h.copyLog.Label(tr.T("support.copy"))}
+		       </row>
+		       <visible if={h.donate != nil}>
+			       <divider style={{Color: theme.Border}} />
+			       <text style={theme.Caption().With(giode.Styles{LineHeight: 19})}>{tr.T(h.donateHint)}</text>
+			       <row>{h.donate.Label(tr.T("support.donate"))}</row>
+		       </visible>
+		       <divider style={{Color: theme.Border}} />
+		       <row>{h.privacy.Label(tr.T("support.privacy"))}</row>
+	       </components.Card>
+}

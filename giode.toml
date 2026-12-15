@@ -41,9 +41,24 @@ ITSAppUsesNonExemptEncryption = false  # HTTPS through the OS/Go standard librar
 
 [privacy]                         # PrivacyInfo.xcprivacy for the App Store
 tracking = false
-# No [[privacy.collected]]: nothing is sent to the developer. The app only
-# downloads the public database (GET requests, no identifiers); settings,
-# recent chips and the comparison stay on the device.
+# Report a problem sends these when the user chooses to (see site/index.html#privacy).
+# Linked: the report can carry the user's email address.
+[[privacy.collected]]
+type = "customer_support"         # the summary and details they type
+linked = true
+purposes = ["app_functionality"]
+[[privacy.collected]]
+type = "email_address"            # optional, so the developer can reply
+linked = true
+purposes = ["app_functionality"]
+[[privacy.collected]]
+type = "crash_data"               # the last crash, if ticked
+linked = true
+purposes = ["app_functionality"]
+[[privacy.collected]]
+type = "other_diagnostic_data"    # app and OS version, device model, sync summary
+linked = true
+purposes = ["app_functionality"]
 
 # GitHub Actions: giode ci writes .github/workflows/release.yml from this.
 # Regenerate with giode ci -f -cli-version v2.0.23-alpha.1, then replace

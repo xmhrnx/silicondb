@@ -14,6 +14,7 @@ func (a *App) view() giode.Element {
 			       <breakpoint maxWidth={600} name="compact" view={a.page} />
 			       <breakpoint name="wide" view={a.page} />
 		       </responsive>
+		       {a.help.Sheets}
 		       {a.env.Toasts}
 	       </stack>
 }
@@ -23,8 +24,11 @@ func (a *App) page() giode.Element {
 	st := a.env.Store.Status.Get()
 	if a.env.Store.Catalog.Get() == nil {
 		if st.Phase == store.Failed {
-			a.retry.Label(tr.T("common.try_again"))
-			return <components.EmptyState icon="cloud" title={tr.T("offline.title")} message={tr.T("offline.message", "error", st.Err)} action={a.retry} />
+			actions := <stack style={{Gap: 8, Align: "center"}}>
+				           {a.retry.Label(tr.T("common.try_again"))}
+				           {a.report.Label(tr.T("support.report"))}
+			           </stack>
+			return <components.EmptyState icon="cloud" title={tr.T("offline.title")} message={tr.T("offline.message", "error", st.Err)} action={actions} />
 		}
 		return <components.Splash st={st} />
 	}

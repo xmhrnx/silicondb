@@ -96,9 +96,26 @@ What the build already answers:
   `[ios.plist]`. The app uses only HTTPS through the system and Go's standard
   library, so App Store Connect asks no encryption questions.
 - **Privacy manifest:** `PrivacyInfo.xcprivacy` from `[privacy]`: no tracking,
-  no collected data, and the required-reason APIs Go itself uses.
+  optional support data and the required-reason APIs Go itself uses.
 - **Permissions:** none. The app needs no usage descriptions (`[ios.usage]`).
 - **Devices:** iPhone and iPad, all orientations, iOS 15 and later.
+
+## Support and tips
+
+- Check the [Giode relay](https://support.giode.dev/) and confirm its
+  `silicondb` entry points to `xmhrnx/silicondb` with issue write access.
+  Reports sent to production create public issues. Use a test relay for
+  submissions and check that the optional email stays out of the issue.
+- Run the **Website** workflow to publish the updated privacy policy before
+  releasing the app.
+- In both App Store Connect and Play Console, configure three consumable
+  products for Silicon DB with localized names and prices. Use the IDs
+  `tip_coffee`, `tip_lunch` and `tip_dinner`. Check the Apple App ID's
+  In-App Purchase capability. Giode includes Google Play Billing on Android.
+- Check the localized prices and repeat purchases using Apple's sandbox
+  and Google Play license testers. Install the Android test build through
+  Play. A direct APK opens <https://ko-fi.com/xmhrnx> instead.
+  Tips are optional and grant no features.
 
 ## Store listing
 
@@ -144,7 +161,7 @@ The database is kept on your device after the first download, and updates fetch 
 English and 24 other European languages, with localized numbers and dates. Dark and light themes, phone and tablet layouts.
 
 PRIVATE
-No account, no ads, no analytics, no tracking. The app only downloads the public database.
+No account, no ads, no analytics, no tracking. Report problems or leave an optional tip in Settings.
 
 The data is open: it lives as JSON in the project's GitHub repository, where anyone can suggest corrections.
 ```
@@ -160,29 +177,28 @@ The data is open: it lives as JSON in the project's GitHub repository, where any
 
 **Copyright:** 2026 Mehran Zahiroddini
 
-**Age rating:**
-- Apple: answer "None" to every content question, and "No" to unrestricted
-  web access (the app shows only its own database; it has no browser), user
-  generated content, chat and gambling: rated 4+.
-- Google Play (IARC questionnaire): category "Reference, News, or
-  Educational"; no violence, sexuality, language, controlled substances,
-  gambling, user interaction, sharing of location or personal data, or
-  purchases: rated Everyone / PEGI 3.
-- Google Play target audience: 13 and over. The app is suitable for children,
-  but choosing under-13 groups enrols it in the Families policy for no benefit.
-- Ads: No. In-app purchases: none. App access: everything works without
-  login.
+**Age rating and app access**
 
-**App Privacy (Apple):** "Data Not Collected". The app sends nothing to its
-developer or to third parties; it only downloads the public database files,
-with no identifiers.
+- Complete the store questionnaires for a reference app with optional
+  in-app purchases. Reports go to public GitHub issues. The app has no
+  embedded browser, public feed, chat, ads or gambling.
+- Google Play target audience is 13 and over. All features work without a
+  login or a purchase.
 
-**Data safety (Google Play):**
-- Does your app collect or share any of the required user data types? **No.**
-- Is all of the user data collected by your app encrypted in transit? Not
-  asked once the answer above is No. (Downloads use HTTPS.)
-- Do you provide a way for users to request that their data be deleted? Not
-  asked; nothing is collected. Local data goes with an uninstall.
+**App Privacy (Apple)**
+
+Match the privacy manifest in `giode.toml`. Customer support, email address,
+crash data and other diagnostic data are used for app functionality and
+can be linked through an optional reply email. There is no tracking.
+
+**Data safety (Google Play)**
+
+Disclose optional user-submitted support content, email, crash logs and
+diagnostics for app functionality. Reports travel over HTTPS through the
+Giode relay. GitHub issues are public, including any attachments the user
+selects. The relay keeps the optional reply address privately for up to a
+year and uses IP addresses for rate limiting. Review the current form
+against the published privacy policy and store billing setup.
 
 **Government / news / health / financial declarations (Play):** not
 applicable.
