@@ -28,6 +28,23 @@ Website: <https://xmhrnx.github.io/silicondb/>.
   or chosen in Settings, with localized numbers and dates.
 - Dark and light themes, phone and tablet layouts, open-source licenses screen.
 
+## Help & support
+
+Open **Settings → Help & support → Report a problem**. If the first download
+fails, you can open the same form below **Try again**. Giode sends reports
+through `https://support.giode.dev/report` to
+[public GitHub issues](https://github.com/xmhrnx/silicondb/issues).
+No GitHub account is needed. Use the private email field for replies and
+keep personal information out of the public text.
+
+Review the attachments before sending. **Copy sync info** copies the same
+summary offered under **Include recent logs**. It excludes the data source
+URL, raw errors and browsing history. See the
+[privacy policy](https://xmhrnx.github.io/silicondb/#privacy).
+
+**Donate** offers optional tips through the App Store or Google Play.
+Direct downloads open [Ko-fi](https://ko-fi.com/xmhrnx). All features are free.
+
 ## Data
 
 Nothing about chips is compiled into the app. It downloads the database from

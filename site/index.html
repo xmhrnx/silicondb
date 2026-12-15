@@ -400,39 +400,36 @@ footer a:hover { color: var(--text); }
 
   <section id="privacy">
     <div class="label">Privacy policy</div>
-    <h2>Nothing about you leaves your device.</h2>
-    <p class="sub">Silicon DB has no accounts, no analytics, no ads and no tracking. This policy covers the Android and iOS apps.</p>
+    <h2>You choose what to share.</h2>
+    <p class="sub">Silicon DB has no accounts, analytics, ads or tracking. This policy covers the Android and iOS apps.</p>
     <div class="policy">
       <article class="feat">
         <div class="tag">01 · ON YOUR DEVICE</div>
-        <h3>What the app stores</h3>
-        <p>In the app's own private storage, and nowhere else:</p>
-        <ul>
-          <li>your settings: theme, language and the data source;</li>
-          <li>the chips you viewed recently and the chips in your comparison;</li>
-          <li>the last downloaded copy of the database, and when it was downloaded.</li>
-        </ul>
-        <p>None of it is sent anywhere. Uninstalling the app deletes it.</p>
+        <h3>Local storage</h3>
+        <p>Silicon DB keeps your settings, recently viewed chips, comparison list, downloaded database and last sync time on your device. It also keeps up to ten recent crash reports locally. Uninstalling the app removes its local data.</p>
+        <p>The app does not request access to your camera, photos, location, contacts or microphone.</p>
       </article>
       <article class="feat">
         <div class="tag">02 · NETWORK</div>
-        <h3>What the app downloads</h3>
-        <p>The app only downloads the public chip database: plain HTTPS requests for its files, from <code>raw.githubusercontent.com</code> (GitHub) by default, or from the address you enter in Settings → Data source. The requests carry no account, identifier or personal data.</p>
-        <p>Like any web server, GitHub sees your IP address when it serves the files; see the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+        <h3>Database downloads</h3>
+        <p>Silicon DB downloads chip data over HTTPS from <code>raw.githubusercontent.com</code> by default. The app adds no account or device identifier. The server sees your IP address. See the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</p>
+        <p>If you change the data source in Settings, your chosen server receives these requests. Use a source you trust.</p>
       </article>
       <article class="feat">
-        <div class="tag">03 · DEVELOPER</div>
-        <h3>What we collect</h3>
-        <p>Nothing. The app sends no data to its developer: no analytics, crash reports, advertising identifiers or usage statistics, and it shares nothing with third parties.</p>
+        <div class="tag">03 · SUPPORT</div>
+        <h3>Public problem reports</h3>
+        <p>Only when you press Send, <code>support.giode.dev</code> publishes your summary, details and selected attachments as a <a href="https://github.com/xmhrnx/silicondb/issues">public GitHub issue</a>. Keep personal information out of the text. Public issues may remain online indefinitely.</p>
+        <p>App and system details (version, build, operating system, architecture, model and language) and the latest crash trace, if available, start selected. You can uncheck them. Crash traces can contain error messages and file paths. You can also attach sync status and counters. This summary excludes URLs, raw errors and browsing history.</p>
       </article>
       <article class="feat">
-        <div class="tag">04 · PERMISSIONS</div>
-        <h3>What the app asks for</h3>
-        <p>Internet access only, to download the database. No camera, photos, location, contacts, microphone or notifications. The app is suitable for all ages.</p>
-        <p>Questions? Open an issue on <a href="https://github.com/xmhrnx/silicondb/issues">GitHub</a>. Changes to this policy are published here and in the repository's history.</p>
+        <div class="tag">04 · CONTACT AND TIPS</div>
+        <h3>Replies and payments</h3>
+        <p>The Cloudflare relay uses your IP address to limit reports and keeps rate-limit counters for up to 25 hours. It stores the optional email field privately for replies for up to one year. Keep your email in that dedicated field.</p>
+        <p>Tips are voluntary and unlock no features. Apple or Google processes in-app purchases. Direct downloads open <a href="https://ko-fi.com/xmhrnx">Ko-fi</a> in your browser. The payment provider handles your billing details under its own privacy policy.</p>
+        <p>For questions or removal requests, contact us through <a href="https://github.com/xmhrnx/silicondb/issues">GitHub</a> with the issue number. Please omit private details.</p>
       </article>
     </div>
-    <p class="updated">Last updated: 19 November 2026</p>
+    <p class="updated">Last updated 14 December 2026</p>
   </section>
 
   <div class="download" id="download">

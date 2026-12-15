@@ -21,6 +21,7 @@ import (
 // Screen is the Settings tab.
 type Screen struct {
 	env      *env.Env
+	help     *Help
 	scroll   *scroll.Scroll
 	dark     *darkSwitch
 	language *languagePicker
@@ -33,8 +34,8 @@ type Screen struct {
 }
 
 // New returns the Settings screen.
-func New(e *env.Env) *Screen {
-	s := &Screen{env: e}
+func New(e *env.Env, help *Help) *Screen {
+	s := &Screen{env: e, help: help}
 	s.scroll = <scroll content={s.content} />
 	s.dark = newDarkSwitch(e.Store)
 	s.language = newLanguagePicker(e.Store)
@@ -99,6 +100,7 @@ func (s *Screen) content() giode.Element {
 				       {s.reset}
 			       </row>
 		       </components.Card>
+		       <s.help.Card />
 		       <specs.SpecSection title={tr.T("settings.about")} lines={[]specs.SpecLine{
 			       {Label: tr.T("settings.version"), Value: version()},
 			       {Label: tr.T("settings.typeface"), Value: "Inter (SIL OFL)"},

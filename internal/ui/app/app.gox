@@ -36,6 +36,8 @@ type App struct {
 	explore *explore.Screen
 	bar     *navigation.BottomNav
 	retry   *giode.ButtonElement
+	report  *giode.ButtonElement
+	help    *settings.Help
 	window  *giode.App
 }
 
@@ -52,17 +54,6 @@ func New(st *store.Store) *App {
 		Routes: a,
 		Toasts: <toaster placement={giode.ToastBottomCenter} duration={2500 * time.Millisecond} max={2} />,
 	}
-	a.explore = explore.New(a.env)
-	a.nav = nav.New(home.New(a.env), a.explore, makers.New(a.env), compare.New(a.env), settings.New(a.env))
-	a.bar = navigation.NewBottomNav([]navigation.NavTab{
-		{Icon: "home", Label: "tab.home"},
-		{Icon: "explore", Label: "tab.explore"},
-		{Icon: "factory", Label: "tab.makers"},
-		{Icon: "compare", Label: "tab.compare"},
-		{Icon: "settings", Label: "tab.settings"},
-	}, a.nav.Tab, a.nav.SetTab)
-	a.retry = <button style={{BorderRadius: 14, Padding: "12 20"}} onClick={st.Refresh} label="" />
-
 	a.window = giode.New(giode.Config{
 		Title:        "Silicon DB",
 		Size:         image.Pt(420, 880),
@@ -76,6 +67,19 @@ func New(st *store.Store) *App {
 		Intl:         &giode.IntlOptions{FS: assets.Locales, Dir: "locales", Fallback: "en"},
 		Locale:       st.Locale(),
 	})
+	a.help = <settings.NewHelp window={a.window} e={a.env} />
+	a.report = <button label="" variant={giode.VariantGhost} onClick={a.help.Sheets.Report} />
+	a.explore = explore.New(a.env)
+	a.nav = nav.New(home.New(a.env), a.explore, makers.New(a.env), compare.New(a.env), settings.New(a.env, a.help))
+	a.bar = navigation.NewBottomNav([]navigation.NavTab{
+		{Icon: "home", Label: "tab.home"},
+		{Icon: "explore", Label: "tab.explore"},
+		{Icon: "factory", Label: "tab.makers"},
+		{Icon: "compare", Label: "tab.compare"},
+		{Icon: "settings", Label: "tab.settings"},
+	}, a.nav.Tab, a.nav.SetTab)
+	a.retry = <button style={{BorderRadius: 14, Padding: "12 20"}} onClick={st.Refresh} label="" />
+
 	return a
 }
 
