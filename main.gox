@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/mehran9675/silicondb/internal/selfupdate"
 	"log"
 
 	"github.com/xmhrnx/giode/v2"
@@ -13,6 +14,7 @@ func main() {
 	if err := crash.Init(crash.Options{Version: giode.AppVersion}); err != nil {
 		log.Printf("crash recording: %v", err)
 	}
+	defer selfupdate.Config().Start().Stop()
 	if err := app.New(newStore()).Run(); err != nil {
 		log.Fatal(err)
 	}
