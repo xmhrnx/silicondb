@@ -2,6 +2,7 @@
 package app
 
 import (
+	"github.com/mehran9675/silicondb/internal/selfupdate"
 	"image"
 	"time"
 
@@ -84,4 +85,4 @@ func New(st *store.Store) *App {
 }
 
 // Run shows the window until it closes.
-func (a *App) Run() error { return a.window.Run(a.view) }
+func (a *App) Run() error { return selfupdate.Updates.Run(a.window, a.view) }

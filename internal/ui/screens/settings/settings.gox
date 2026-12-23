@@ -3,6 +3,7 @@
 package settings
 
 import (
+	"github.com/mehran9675/silicondb/internal/selfupdate"
 	"github.com/xmhrnx/giode/v2"
 	textfield "github.com/xmhrnx/giode/v2/ui/components/input"
 	"github.com/xmhrnx/giode/v2/ui/components/scroll"
@@ -101,6 +102,7 @@ func (s *Screen) content() giode.Element {
 			       </row>
 		       </components.Card>
 		       <s.help.Card />
+		       {selfupdate.Updates.Panel()}
 		       <specs.SpecSection title={tr.T("settings.about")} lines={[]specs.SpecLine{
 			       {Label: tr.T("settings.version"), Value: version()},
 			       {Label: tr.T("settings.typeface"), Value: "Inter (SIL OFL)"},
